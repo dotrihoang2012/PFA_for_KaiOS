@@ -148,13 +148,18 @@ var Sequencer = (function () {
     // Streaming: keep the window around the cursor (and the next) loaded.
     if (isStr && notes.prefetch) { try { notes.prefetch(cursor); } catch (e) {} }
 
-    // Sync LK voi trail setting de activeList luon du cho renderer
+    // Sync LK voi trail & sheetTrail de activeList luon du cho renderer
     try {
-      var _tr = Store.getState().trail;
+      var _st = Store.getState();
+      var _tr = _st.trail;
       if (typeof window.demoVisualValue === 'function') _tr = window.demoVisualValue('trail', _tr);
-      LK = (isFinite(_tr) && _tr > 0) ? (_baseLK / _tr) : _baseLK;
-      if (LK < 0.5) LK = 0.5;
-      if (LK > 3)   LK = 3; // cap 3s - giam activeList size
+      var _effTr = (isFinite(_tr) && _tr > 0) ? _tr : 1.0;
+      if (_st.sheetMusic && isFinite(_st.sheetTrail) && _st.sheetTrail > 0 && _st.sheetTrail < _effTr) {
+        _effTr = _st.sheetTrail;
+      }
+      LK = _baseLK / _effTr;
+      if (LK < 0.25) LK = 0.25;
+      if (LK > 3)    LK = 3; // cap 3s - giam activeList size
     } catch(e) {}
     var ctxNow  = audioNow();
     var elapsed = (ctxNow - ctxBase) * speed;

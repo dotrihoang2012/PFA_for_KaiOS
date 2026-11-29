@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Voltooide lêer: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Bladmusiek"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Bladmusiek"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Bladtema"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Bladhoogte"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Bladspoed"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Aansigmodus"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Regstreeks"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Bladsye"
   }
 ]

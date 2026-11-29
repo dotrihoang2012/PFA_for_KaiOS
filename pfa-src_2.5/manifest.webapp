@@ -41,6 +41,7 @@
     "js/render/keyboard.js",
     "js/render/notebuffer.js",
     "js/render/notes.js",
+    "js/render/sheet.js",
     "js/render/hud.js",
     "js/store/state.js",
     "js/input/bindings.js",

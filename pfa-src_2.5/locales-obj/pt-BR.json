@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Arquivo concluído: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Partitura"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Partitura"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Tema da partitura"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Altura da partitura"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Velocidade da partitura"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Modo de exibição"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Ao vivo"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Páginas"
   }
 ]

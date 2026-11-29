@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Fail selesai: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Skor Muzik"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Skor Muzik"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Tema Skor"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Tinggi Skor"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Kelajuan Skor"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Mod Paparan"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Langsung"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Halaman"
   }
 ]

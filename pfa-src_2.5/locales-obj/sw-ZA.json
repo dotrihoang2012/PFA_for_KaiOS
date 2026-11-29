@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Faili kamili: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Muziki wa Karatasi"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Muziki wa Karatasi"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Mandhari ya Noti"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Urefu wa Noti"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Kasi ya Noti"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Hali ya Mwonekano"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Moja kwa moja"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Kurasa"
   }
 ]

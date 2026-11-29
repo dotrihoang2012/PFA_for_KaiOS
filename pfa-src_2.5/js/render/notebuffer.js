@@ -134,8 +134,10 @@ var NoteBuffer = (function () {
     // Band bottom follows the Piano Size strip height ('none' → full canvas)
     var KB_H = (typeof Keyboard !== 'undefined' && Keyboard.height)
       ? Keyboard.height(state) : 60;
+    var fbTop = (typeof SheetMusic !== 'undefined' && SheetMusic.height)
+      ? SheetMusic.height(state, screenH) : 0;
     var fbBot = screenH - KB_H;
-    var fbH   = fbBot;
+    var fbH   = fbBot - fbTop;
     if (fbH < 30) return;
 
     var kw = state.keyWidth || 16;
@@ -169,7 +171,7 @@ var NoteBuffer = (function () {
     var nbV3d = (state.view3d != null) ? state.view3d : 'both';
     try { if (typeof window.demoVisualValue === 'function') nbV3d = window.demoVisualValue('view3d', nbV3d); } catch (e) {}
     var nbFall3d = (nbV3d === 'notefall' || nbV3d === 'both');
-    var nbStop = fbBot - NB_STOP; // unlit head barrier
+    var nbStop = fbH - NB_STOP; // unlit head barrier (offscreen 0..fbH)
 
     // Resize offscreen if needed (SLACK rows hold the lip over-poke).
     if (_offscreen.width !== screenW || _offscreen.height !== fbH + NB_SLACK) {
@@ -253,7 +255,7 @@ var NoteBuffer = (function () {
       // live[] is time-ordered, so everything past the window fails too.
       if (ss > ns + effectiveLK) break;
 
-      var nyBottom = fbBot - (ss - ns) * FALL;
+      var nyBottom = fbH - (ss - ns) * FALL;
       // Buffer-native minimum dash: at high fall speeds sub-5ms notes would
       // render as 2px hairlines (the "striped lines" look). Floor them to
       // 5ms of fall so every note reads as a bar. Low trails are untouched
@@ -264,7 +266,7 @@ var NoteBuffer = (function () {
       var nh = Math.max(2, Math.round(0.005 * FALL), Math.round((es - ss) * FALL));
       var ny = Math.round(nyBottom) - nh;
       if (nyBottom < 0) continue;
-      if (ny > fbBot) continue;
+      if (ny > fbH) continue;
 
       var lit = (ns >= ss && ns <= es);
       var arrived = (ny + nh) >= nbStop;
@@ -322,7 +324,7 @@ var NoteBuffer = (function () {
     for (_fi = 0; _fi < _touchedBN; _fi++) { _fb = _bkB[_touchedB[_fi]]; if (_fb.has) { nbPaintRun(_fb); if (_doLip && _fb.touchBar) nbLip(_fb); } }
 
     // Single blit to screen (SLACK rows composite transparently over the bar)
-    ctx.drawImage(_offscreen, 0, 0, screenW, fbH + NB_SLACK, 0, 0, screenW, fbH + NB_SLACK);
+    ctx.drawImage(_offscreen, 0, 0, screenW, fbH + NB_SLACK, 0, fbTop, screenW, fbH + NB_SLACK);
   }
 
   return {

@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Valmis fail: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Noodikiri"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Noodikiri"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Noodi teema"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Noodi kõrgus"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Noodi kiirus"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Vaaterežiim"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Otse"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Lehed"
   }
 ]

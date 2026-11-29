@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "File completato: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Spartito"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Spartito"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Tema spartito"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Altezza spartito"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Velocità spartito"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Modalità vista"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Dal vivo"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Pagine"
   }
 ]

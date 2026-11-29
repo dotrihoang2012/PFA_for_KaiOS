@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Fichier terminé : "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Partition"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Partition"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Thème de partition"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Hauteur de partition"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Vitesse de partition"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Mode d’affichage"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "En direct"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Pages"
   }
 ]

@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Dokončený súbor: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Notový zápis"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Notový zápis"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Motív nôt"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Výška nôt"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Rýchlosť nôt"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Režim zobrazenia"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Naživo"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Stránky"
   }
 ]

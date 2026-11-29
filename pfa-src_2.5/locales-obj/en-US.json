@@ -1850,5 +1850,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Completed file: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Sheet Music"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Sheet Music"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Sheet Theme"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Sheet Height"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Sheet Trail"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "View Mode"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Live"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Pages"
   }
 ]

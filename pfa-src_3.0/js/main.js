@@ -2084,6 +2084,11 @@
     // 2. Falling notes
     Notes.draw(st, ctx, width, height);
 
+    // 2b. Top Sheet Music band (when enabled in Visual → Piano)
+    if (typeof SheetMusic !== 'undefined' && SheetMusic.draw) {
+      SheetMusic.draw(st, ctx, width, height);
+    }
+
     // 3. Bar line — separator between falling notes and piano (Visual →
     //    Bar Color), sits just above the keyboard strip below the notes.
     //    Header removed; softkey (KaiOS 3rem at 10px = 30px) overlays bottom

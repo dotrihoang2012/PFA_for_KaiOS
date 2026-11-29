@@ -48,6 +48,11 @@ var Store = (function () {
 
     // Piano strip size: 'big' (60px) | 'small' (32px) | 'none' (hidden)
     pianoSize: 'big',
+    sheetMusic: false,
+    sheetViewMode: 'live',
+    sheetTheme: 'light',
+    sheetHeight: 'medium',
+    sheetTrail: 1.0,
 
     // 3D view mode: 'keyboard' | 'notefall' | 'both' | 'none'
     view3d: 'both',

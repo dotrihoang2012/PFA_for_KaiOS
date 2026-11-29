@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Skedar i përfunduar: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Partitura"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Partitura"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Tema e partiturës"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Lartësia e partiturës"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Shpejtësia e partiturës"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Mënyra e pamjes"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Drejtpërdrejt"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Faqe"
   }
 ]

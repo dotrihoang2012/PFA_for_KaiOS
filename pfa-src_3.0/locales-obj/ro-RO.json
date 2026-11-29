@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Fișier finalizat: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Partitură"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Partitură"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Temă partitură"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Înălțime partitură"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Viteză partitură"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Mod vizualizare"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Live"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Pagini"
   }
 ]

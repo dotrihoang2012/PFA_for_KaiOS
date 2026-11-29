@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Završena datoteka: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Note"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Note"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Tema nota"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Visina nota"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Brzina nota"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Način prikaza"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Uživo"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Stranice"
   }
 ]

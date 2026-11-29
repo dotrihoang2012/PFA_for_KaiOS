@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Tamamlanan dosya: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Nota Kağıdı"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Nota Kağıdı"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Nota Teması"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Nota Yüksekliği"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Nota Hızı"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Görünüm Modu"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Canlı"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Sayfalar"
   }
 ]

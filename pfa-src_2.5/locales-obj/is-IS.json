@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Fullgerð skrá: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Nótur"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Nótur"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Þema nótna"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Hæð nótna"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Hraði nótna"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Skoðunarhamur"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Í beinni"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Síður"
   }
 ]

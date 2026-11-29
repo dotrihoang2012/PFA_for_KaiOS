@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Pabeigts fails: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Notis"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Notis"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Nošu tēma"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Nošu augstums"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Nošu ātrums"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Skata režīms"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Tiešraide"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Lapas"
   }
 ]

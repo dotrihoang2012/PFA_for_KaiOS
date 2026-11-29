@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Ifayili egqityiweyo: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Amanqaku omculo"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Amanqaku omculo"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Umxholo wamanqaku"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Ubude bamanqaku"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Isantya samanqaku"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Imowudi yokujonga"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Ngqo"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Amaphepha"
   }
 ]

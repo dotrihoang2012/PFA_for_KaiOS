@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Fertige Datei: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Notenblatt"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Notenblatt"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Noten-Design"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Notenhöhe"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Noten-Abstand"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Ansichtsmodus"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Live"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Seiten"
   }
 ]

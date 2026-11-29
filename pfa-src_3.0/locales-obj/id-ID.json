@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "File selesai: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Partitur"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Partitur"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Tema Partitur"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Tinggi Partitur"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Jarak Partitur"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Mode Tampilan"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Langsung"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Halaman"
   }
 ]

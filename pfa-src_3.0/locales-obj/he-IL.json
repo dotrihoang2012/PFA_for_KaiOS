@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "קובץ הושלם: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "תווים"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "תווים"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "ערכת תווים"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "גובה תווים"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "מהירות תווים"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "מצב תצוגה"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "חי"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "עמודים"
   }
 ]

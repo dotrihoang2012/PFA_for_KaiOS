@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Ukończony plik: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Nuty"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Nuty"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Motyw nut"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Wysokość nut"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Prędkość nut"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Tryb widoku"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Na żywo"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Strony"
   }
 ]

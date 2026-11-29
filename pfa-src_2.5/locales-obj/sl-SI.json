@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Končana datoteka: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Notni zapis"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Notni zapis"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Tema not"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Višina not"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Hitrost not"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Način pogleda"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "V živo"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Strani"
   }
 ]

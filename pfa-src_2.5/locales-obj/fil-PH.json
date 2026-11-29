@@ -1858,5 +1858,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Natapos na file: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Sheet Music"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Sheet Music"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Tema ng Sheet"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Taas ng Sheet"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Sheet Trail"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Mode ng View"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Live"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Mga Pahina"
   }
 ]

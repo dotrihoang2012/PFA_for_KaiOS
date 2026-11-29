@@ -52,6 +52,11 @@ var Settings = (function () {
       loadBarColor: 'loading_color',
       noteLabels: 'show_note_labels',
       pianoSize: 'piano_size',
+      sheetMusic: 'sheet_music',
+      sheetViewMode: 'sheet_view_mode',
+      sheetTheme: 'sheet_theme',
+      sheetHeight: 'sheet_height',
+      sheetTrail: 'sheet_trail',
       view3d: 'view_3d',
       view3dFallOpacity: 'note_fall_fade',
       view3dKeyGlow: 'key_glow',
@@ -173,6 +178,11 @@ var Settings = (function () {
       barColor:     '#8B0000', // separator line between notes band and piano
       pianoColorHex:'#f2f2f2', // white-key fill
       pianoSize:    'big',     // 'big' | 'small' | 'none'
+      sheetMusic:   false,     // scrolling Grand Staff sheet music at top
+      sheetViewMode: 'live',   // 'live' | 'pages'
+      sheetTheme:   'light',   // 'light' | 'dark'
+      sheetHeight:  'medium',  // 'small' | 'medium' | 'large'
+      sheetTrail:   1.0,       // Sheet Music scroll trail, 0.1 .. 8.0
       view3d:       'both',    // 'keyboard' | 'notefall' | 'both' | 'none'
       view3dFallOpacity: 100,  // Note-fall fade in 3D mode, 0..100 (0 = no fade)
       view3dKeyGlow: true,     // 3D keyboard impact glow on/off
@@ -556,6 +566,11 @@ var Settings = (function () {
       barColor:      _values.visual.barColor,
       pianoColorHex: _values.visual.pianoColorHex,
       pianoSize:     _values.visual.pianoSize,
+      sheetMusic:    !!_values.visual.sheetMusic,
+      sheetViewMode: _values.visual.sheetViewMode || 'live',
+      sheetTheme:    _values.visual.sheetTheme || 'light',
+      sheetHeight:   _values.visual.sheetHeight || 'medium',
+      sheetTrail:    (_values.visual.sheetTrail != null && isFinite(_values.visual.sheetTrail)) ? _values.visual.sheetTrail : 1.0,
       view3d:        _values.visual.view3d,
       view3dFallOpacity: _values.visual.view3dFallOpacity,
       view3dKeyGlow: _values.visual.view3dKeyGlow,
@@ -1621,7 +1636,7 @@ var Settings = (function () {
       if (_sub.kind === 'range') {
         var cur = (item.part === 'start') ? _values.visual.kbStart : _values.visual.kbEnd;
         applyRangeValue(item.part, cur + dir);
-      } else if (_sub.kind === 'general') {
+      } else if (_sub.kind === 'general' || _sub.kind === 'piano') {
         // Speed / Note Trail / Start Delay â€” walk the numeric value
         // (same stepping/snap as the old group-page number rows).
         var gsl = _sub.ui[item.part];
@@ -2085,6 +2100,24 @@ var Settings = (function () {
     addSubRow(listEl, 'color', 'pianoColorHex', 'Piano Color', null, function () {
       return _values.visual.pianoColorHex || L10n.t('color_theme', 'Theme');
     });
+
+    // Sheet Music section
+    sepsis('Sheet Music');
+    addSubRow(listEl, 'bool', 'sheetMusic', 'Sheet Music');
+    addSubRow(listEl, 'enum', 'sheetViewMode', 'View Mode',
+      [['live', 'Live'], ['pages', 'Pages']]);
+    addSubRow(listEl, 'enum', 'sheetTheme', 'Sheet Theme',
+      [['light', 'Light'], ['dark', 'Dark']]);
+    addSubRow(listEl, 'enum', 'sheetHeight', 'Sheet Height',
+      [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']]);
+    var stVal = (_values.visual.sheetTrail != null && isFinite(_values.visual.sheetTrail)) ? _values.visual.sheetTrail : 1.0;
+    _sub.ui.sheetTrail = buildSubSliderRow(
+      listEl,
+      L10n.t('sheet_trail', 'Sheet Trail'),
+      0.1, 8.0, 0.1, stVal,
+      function (v) { return v.toFixed(1); }
+    );
+    _sub.items.push({ type: 'slider', part: 'sheetTrail' });
   }
 
   /**
@@ -5027,6 +5060,11 @@ var Settings = (function () {
       if (key === 'barColor')      return { barColor: val };
       if (key === 'pianoColorHex') return { pianoColorHex: val };
       if (key === 'pianoSize')     return { pianoSize: val };
+    if (key === 'sheetMusic')    return { sheetMusic: !!val };
+    if (key === 'sheetViewMode') return { sheetViewMode: val };
+    if (key === 'sheetTheme')    return { sheetTheme: val };
+    if (key === 'sheetHeight')   return { sheetHeight: val };
+    if (key === 'sheetTrail')    return { sheetTrail: val };
       if (key === 'view3d')        return { view3d: val };
       if (key === 'view3dFallOpacity') return { view3dFallOpacity: val };
       if (key === 'view3dKeyGlow') return { view3dKeyGlow: val };

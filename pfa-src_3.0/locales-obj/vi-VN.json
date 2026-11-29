@@ -1846,5 +1846,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "File xong: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Khuông nhạc"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Khuông nhạc"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Giao diện khuông nhạc"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Chiều cao khuông nhạc"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Tốc độ khuông nhạc"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Chế độ xem"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Trực tiếp"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Theo trang"
   }
 ]

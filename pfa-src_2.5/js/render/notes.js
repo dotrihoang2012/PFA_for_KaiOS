@@ -275,7 +275,8 @@ var Notes = (function () {
     // so fbBot sits flush with the canvas bottom (just above where piano
     // will be drawn).
     var fbBot = h - kbH;                     // bottom y of falling-notes band
-    var fbTop = 0;                           // top y of band
+    var fbTop = (typeof SheetMusic !== 'undefined' && SheetMusic.height)
+      ? SheetMusic.height(state, h) : 0;     // top y of band (below sheet music)
     if (fbBot < fbTop) fbBot = fbTop + 30;
     var fbH   = fbBot - fbTop;               // height of band
     if (fbH < 30) { fbH = 30; fbBot = fbTop + 30; } // safety on tiny screens

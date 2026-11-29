@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Tamamlanmış fayl: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Not vərəqi"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Not vərəqi"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Not mövzusu"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Not hündürlüyü"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Not sürəti"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Görünüş rejimi"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Canlı"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Səhifələr"
   }
 ]

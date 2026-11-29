@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Baigtas failas: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Natos"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Natos"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Natų tema"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Natų aukštis"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Natų greitis"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Rodymo režimas"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Tiesiogiai"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Puslapiai"
   }
 ]

@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Fullført fil: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Noter"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Noter"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Notetema"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Notehøyde"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Notehastighet"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Visningsmodus"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Direkte"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Sider"
   }
 ]

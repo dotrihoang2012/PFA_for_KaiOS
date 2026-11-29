@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Kész fájl: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Kotta"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Kotta"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Kotta témája"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Kotta magassága"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Kotta sebessége"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Nézet mód"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Élő"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Oldalak"
   }
 ]

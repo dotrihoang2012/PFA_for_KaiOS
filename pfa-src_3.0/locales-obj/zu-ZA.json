@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Ifayela eliqediwe: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Amanothi omculo"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Amanothi omculo"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Itimu yamanothi"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Ubude bamanothi"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Isivinini samanothi"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Imodi yokubuka"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Bukhoma"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Amakhasi"
   }
 ]

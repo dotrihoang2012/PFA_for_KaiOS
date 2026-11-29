@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "Färdig fil: "
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "Noter"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "Noter"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "Nottema"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "Nothöjd"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "Nothastighet"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "Visningsläge"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "Live"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "Sidor"
   }
 ]

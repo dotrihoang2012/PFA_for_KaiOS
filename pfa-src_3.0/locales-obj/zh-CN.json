@@ -1854,5 +1854,37 @@
   {
     "$i": "notif_completed_file",
     "$v": "已完成文件："
+  },
+  {
+    "$i": "sep_sheet_music",
+    "$v": "乐谱"
+  },
+  {
+    "$i": "sheet_music",
+    "$v": "乐谱"
+  },
+  {
+    "$i": "sheet_theme",
+    "$v": "乐谱主题"
+  },
+  {
+    "$i": "sheet_height",
+    "$v": "乐谱高度"
+  },
+  {
+    "$i": "sheet_trail",
+    "$v": "乐谱速度"
+  },
+  {
+    "$i": "sheet_view_mode",
+    "$v": "视图模式"
+  },
+  {
+    "$i": "opt_live",
+    "$v": "实时"
+  },
+  {
+    "$i": "opt_pages",
+    "$v": "分页"
   }
 ]
