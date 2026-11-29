@@ -33,7 +33,9 @@
     if (k !== 42 && k !== '*' && k !== 35 &&
         k !== '#' && k !== 'Star' && k !== 'Hash') return;
     e.preventDefault();
-    dispatchAction(k === 42 || k === '*' || k === 'Star' ? 'trailDown' : 'trailUp');
+    var ch = (k === 42 || k === '*' || k === 'Star') ? '*' : '#';
+    if (typeof LearningMode !== 'undefined' && LearningMode.handleKey && LearningMode.handleKey(ch)) return;
+    dispatchAction(ch === '*' ? 'trailDown' : 'trailUp');
   }
 
   function onKeyDown(e) {
@@ -341,6 +343,13 @@ if (Settings.isSfDoneOpen && Settings.isSfDoneOpen()) {
           key === 13 || key === Constants.KEY.ENTER || key === 'Enter') {
         e.preventDefault();
         if (typeof window.cancelAnalyze === 'function') window.cancelAnalyze();
+        return;
+      }
+    }
+    if (typeof LearningMode !== 'undefined' && LearningMode.handleKey) {
+      var lmKey = (typeof e.key === 'string' && e.key.length === 1) ? e.key : '';
+      if (lmKey && LearningMode.handleKey(lmKey)) {
+        e.preventDefault();
         return;
       }
     }
@@ -744,6 +753,9 @@ if (Settings.isSfDoneOpen && Settings.isSfDoneOpen()) {
         return;
       case 'open-synth':
         openSettingsGroup('midi');
+        return;
+      case 'open-learning':
+        openSettingsGroup('learning');
         return;
       case 'open-visual':
         openSettingsGroup('visual');

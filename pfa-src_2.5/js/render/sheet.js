@@ -71,18 +71,21 @@ var SheetMusic = (function () {
     return BLACK_MAP[midi % 12] === 1;
   }
 
-  function getPalette(theme) {
-    if (theme === 'dark') {
-      return {
-        bgTop: '#1c1f26', bgMid: '#15181e', bgBot: '#101218',
-        staff: '#555e70', bar: '#667085', ink: '#e8edf7', hollow: '#15181e',
-        playhead: '#ff4757', border: '#2f3646', clef: '#cfd7e6'
-      };
-    }
+  function getPalette(state) {
+    var bg = (state && state.sheetBgColor) ? state.sheetBgColor : '#ecece6';
+    var playhead = (state && state.sheetPlayheadColor) ? state.sheetPlayheadColor : '#b71c1c';
+    var border = (state && state.sheetBorderColor) ? state.sheetBorderColor : '#4a4a4a';
+    var note = (state && state.sheetNoteColor) ? state.sheetNoteColor : '#111111';
     return {
-      bgTop: '#f3f3f0', bgMid: '#e6e6e1', bgBot: '#dcdcd6',
-      staff: '#4a4a4a', bar: '#333333', ink: '#111111', hollow: '#ecece8',
-      playhead: '#b71c1c', border: '#999999', clef: '#181818'
+      bg: bg,
+      staff: border,
+      bar: border,
+      border: border,
+      ink: note,
+      clef: note,
+      hollow: bg,
+      playhead: playhead,
+      key: bg + '|' + playhead + '|' + border + '|' + note
     };
   }
 
@@ -107,8 +110,8 @@ var SheetMusic = (function () {
     return shH;
   }
 
-  function getBgCanvas(w, h, m, theme) {
-    var key = w + ':' + h + ':' + theme;
+  function getBgCanvas(w, h, m, pal) {
+    var key = w + ':' + h + ':' + pal.key;
     if (_bgCache && _bgKey === key) return _bgCache;
     _bgCache = document.createElement('canvas');
     _bgCache.width = w;
@@ -116,12 +119,8 @@ var SheetMusic = (function () {
     _bgKey = key;
 
     var c = _bgCache.getContext('2d');
-    var pal = getPalette(theme);
-    var g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0.0, pal.bgTop);
-    g.addColorStop(0.55, pal.bgMid);
-    g.addColorStop(1.0, pal.bgBot);
-    c.fillStyle = g;
+    c.clearRect(0, 0, w, h);
+    c.fillStyle = pal.bg;
     c.fillRect(0, 0, w, h);
 
     c.fillStyle = pal.staff;
@@ -136,8 +135,8 @@ var SheetMusic = (function () {
     return _bgCache;
   }
 
-  function getClefCanvas(clefW, h, m, theme, bgCv) {
-    var key = clefW + ':' + h + ':' + theme;
+  function getClefCanvas(clefW, h, m, pal, bgCv) {
+    var key = clefW + ':' + h + ':' + pal.key;
     if (_clefCache && _clefKey === key) return _clefCache;
     _clefCache = document.createElement('canvas');
     _clefCache.width = clefW;
@@ -145,9 +144,8 @@ var SheetMusic = (function () {
     _clefKey = key;
 
     var c = _clefCache.getContext('2d');
+    c.clearRect(0, 0, clefW, h);
     c.drawImage(bgCv, 0, 0, clefW, h, 0, 0, clefW, h);
-
-    var pal = getPalette(theme);
     var sp = m.sp;
     var cx = Math.max(11, sp * 2.1);
     c.fillStyle = pal.clef;
@@ -282,8 +280,7 @@ var SheetMusic = (function () {
     }
     var nowSec = _smoothSec;
 
-    var theme = (state.sheetTheme === 'dark') ? 'dark' : 'light';
-    var pal = getPalette(theme);
+    var pal = getPalette(state);
     var sp = Math.max(3.0, Math.min(8.5, shH / 18.5));
     var trebleTop = Math.round(shH * 0.22);
     var bassTop = Math.round(shH * 0.58);
@@ -395,7 +392,7 @@ var SheetMusic = (function () {
       if (playheadDrawX < pageLeftX) playheadDrawX = pageLeftX;
       if (playheadDrawX > w - 2) playheadDrawX = w - 2;
 
-      pageKey = songKey + '|' + w + 'x' + shH + '|' + theme + '|' + stTr.toFixed(1) + '|' + (ramNotes ? 'R' : 'L') + '|' + pageIdx;
+      pageKey = songKey + '|' + w + 'x' + shH + '|' + pal.key + '|' + stTr.toFixed(1) + '|' + (ramNotes ? 'R' : 'L') + '|' + pageIdx;
       if (_pageCanvas && _pageCacheKey === pageKey) {
         ctx.drawImage(_pageCanvas, 0, 0);
         ctx.fillStyle = pal.playhead;
@@ -408,11 +405,12 @@ var SheetMusic = (function () {
         _pageCanvas.height = shH;
       }
       outCtx = _pageCanvas.getContext('2d');
+      outCtx.clearRect(0, 0, w, shH);
       resetDenseCache();
     }
 
     // 1. Blit crisp 1:1 cached background + 10 staff lines
-    var bgCv = getBgCanvas(w, shH, m, theme);
+    var bgCv = getBgCanvas(w, shH, m, pal);
     outCtx.drawImage(bgCv, 0, 0);
 
     // 2. Measure bar lines (O(1) tick math + fillRect)
@@ -856,7 +854,7 @@ var SheetMusic = (function () {
     }
 
     // 4. Blit pre-baked 1:1 left clef zone (no ctx.clip!)
-    var clefCv = getClefCanvas(clefZone, shH, m, theme, bgCv);
+    var clefCv = getClefCanvas(clefZone, shH, m, pal, bgCv);
     outCtx.drawImage(clefCv, 0, 0);
 
     if (isPages) {

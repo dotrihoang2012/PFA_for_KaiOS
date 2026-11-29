@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Oldalak"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Tanulási mód"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Bemeneti forrás"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Gyakorlási mód"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Kéz"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktáv egyezés"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Zajzár"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Másik kéz automatikusan"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Billentyűfeliratok"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Billentyűzet"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Várakozás"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Folyamatos"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Bármely oktáv"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Pontos oktáv"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Tanulási módban nem tölthetők be 500 000 hangjegynél nagyobb MIDI-fájlok."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Keret színe"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Pontkártya"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofon jelvény"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Játék jelzés"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Hallott hang színe"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Lejátszási vonal színe"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Hangjegyek színe"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Fejléc"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Tartalom"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigáció"
   }
 ]

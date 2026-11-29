@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Səhifələr"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Öyrənmə rejimi"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Giriş mənbəyi"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Məşq rejimi"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Əl"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktava uyğunluğu"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Səs-küy qapısı"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Digər əli avtomatik çal"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Düymə etiketlərini göstər"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Klaviatura"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Gözlə"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Axın"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "İstənilən oktava"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Dəqiq oktava"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Öyrənmə rejimi aktiv olduqda 500.000-dən çox notu olan MIDI faylları yüklənə bilməz."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Sərhəd rəngi"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Xal kartı"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofon nişanı"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "İfa bildirişi"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Eşidilən not rəngi"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "İfa xətti rəngi"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Not rəngi"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Başlıq"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Məzmun"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Naviqasiya"
   }
 ]

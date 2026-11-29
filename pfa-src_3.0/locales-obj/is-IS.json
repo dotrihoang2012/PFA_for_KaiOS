@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Síður"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Námsstilling"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Inntaksgjafi"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Æfingastilling"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Hönd"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Áttundarsamsvörun"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Hávaðahlið"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Spila hina höndina sjálfkrafa"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Sýna lyklamerki"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Hljóðnemi"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Lyklaborð"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Bíða"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Flæði"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Hvaða áttund sem er"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Nákvæm áttund"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Ekki er hægt að hlaða MIDI-skrám með yfir 500.000 nótum þegar námsstilling er kveikt."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Rammalitur"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Stigakort"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Hljóðnemamerki"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Spilunarbending"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Litur heyrðrar nótu"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Litur spilunarlínu"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Litur nótna"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Haus"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Efni"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Leiðsögn"
   }
 ]

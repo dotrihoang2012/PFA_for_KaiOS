@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Pagini"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Mod învățare"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Sursă intrare"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Mod exersare"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Mână"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Potrivire octavă"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Prag zgomot"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Redă automat cealaltă mână"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Afișează etichete taste"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Microfon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Tastatură"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Așteptare"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Continuu"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Orice octavă"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Octavă exactă"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Nu se pot încărca fișiere MIDI cu peste 500.000 de note în modul de învățare."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Culoare chenar"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Card scor"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Insignă microfon"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Indicație notă"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Culoare notă auzită"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Culoare linie redare"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Culoare note"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Antet"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Conținut"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigare"
   }
 ]

@@ -1878,5 +1878,105 @@
   {
     "$i": "opt_pages",
     "$v": "Theo trang"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Chế độ học đàn"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Nguồn đầu vào"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Chế độ tập"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Tay tập"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Khớp quãng 8"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Lọc tạp âm"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Tự đánh tay còn lại"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Hiện nhãn phím"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Micro"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Bàn phím"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Chờ nốt"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Chạy liên tục"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Mọi quãng 8"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Đúng quãng 8"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Không thể tải tệp MIDI trên 500.000 nốt khi đang bật Chế độ học đàn."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Màu viền"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Thẻ điểm"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Nhãn Micro"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Gợi ý nốt"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Màu nốt nghe được"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Màu vạch chạy"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Màu nốt nhạc"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Tiêu đề"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Nội dung"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Thanh điều hướng"
   }
 ]

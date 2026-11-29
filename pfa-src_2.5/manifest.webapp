@@ -20,7 +20,7 @@
     "landscape-secondary",
     "landscape"
   ],
-  "version": "1.0.7",
+  "version": "1.0.8",
   "type": "privileged",
   "precompile": [
     "js/ads/kaiads.v5.min.js",
@@ -36,6 +36,7 @@
     "js/midi/tempo.js",
     "js/midi/midiParser.js",
     "js/midi/sequencer.js",
+    "js/midi/learning.js",
     "js/audio/synth.js",
     "js/audio/soundbank.js",
     "js/render/keyboard.js",
@@ -405,6 +406,9 @@
       "access": "readwrite"
     },
     "audio-channel-content": {},
+    "audio-capture": {
+      "description": "Listen to piano notes in Learning Mode"
+    },
     "volumemanager": {},
     "desktop-notification": {}
   },

@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Amakhasi"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Imodi yokufunda"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Umthombo wokufaka"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Imodi yokuzijwayeza"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Isandla"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Ukufana kwe-octave"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Isihlungi somsindo"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Dlala esinye isandla ngokuzenzakalela"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Bonisa amalebula ezinkinobho"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Imakrofoni"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Ikhiphedi"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Linda"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Ukugeleza"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Noma iyiphi i-octave"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "I-octave eqondile"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Ayikwazi ukulayisha amafayela e-MIDI angaphezu kwamanothi angu-500,000 uma iModi yokufunda ivuliwe."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Umbala womngcele"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Ikhadi lamaphuzu"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Ibheji yemakrofoni"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Iseluleko sokudlala"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Umbala wenothi elizwakele"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Umbala womugqa wokudlala"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Umbala wamanothi"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Isihloko"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Okuqukethwe"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Ukuzulazula"
   }
 ]

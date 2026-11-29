@@ -65,6 +65,11 @@ var Sequencer = (function () {
     playing = true; ctxBase = audioNow() + _startOffsetSec; tickStart = tick;
     _refireSounding();
     if (isStr && notes.prefetch) { try { notes.prefetch(cursor); } catch (e) {} }
+    try {
+      if (typeof LearningMode !== 'undefined' && LearningMode.isEnabled && LearningMode.isEnabled(Store.getState())) {
+        pulse();
+      }
+    } catch (eLm) {}
     timer = setInterval(pulse, 33);
   }
   function startPlay() {
@@ -74,7 +79,7 @@ var Sequencer = (function () {
     _beginTimer();
   }
   function stopPlay() { playing = false; if (timer) { clearInterval(timer); timer = null; } }
-  function fullStop() { _seekPending = null; _resumeSeek = false; stopPlay(); _killActiveVoices(); cursor = 0; tick = 0; passedCount = 0; _ended = false; }
+  function fullStop() { _seekPending = null; _resumeSeek = false; stopPlay(); _killActiveVoices(); cursor = 0; tick = 0; passedCount = 0; _ended = false; try { if (typeof LearningMode !== 'undefined' && LearningMode.reset) LearningMode.reset(); } catch (e) {} }
   function isEnded() { return _ended; }
 
   // Kill every voice the sequencer thinks is out there. The synth pool holds
@@ -163,10 +168,10 @@ var Sequencer = (function () {
     } catch(e) {}
     var ctxNow  = audioNow();
     var elapsed = (ctxNow - ctxBase) * speed;
-    // toTick gives accurate tick from elapsed seconds, respecting all tempo changes
-    tick = Tempo.toTick(Tempo.toSec(tickStart) + elapsed);
-    var nowSec = Tempo.toSec(tick);
-    var hor    = nowSec + LK;
+    var candTick = Tempo.toTick(Tempo.toSec(tickStart) + elapsed);
+    var candSec = Tempo.toSec(candTick);
+    var hor     = candSec + LK;
+    var lmOn = (typeof LearningMode !== 'undefined' && LearningMode.isEnabled && LearningMode.isEnabled(_st));
     var esc = 0;
     var auCnt = 0;
     var ESC_MAX = 50000; // enough to fill 6s lookahead for normal MIDI
@@ -177,25 +182,47 @@ var Sequencer = (function () {
       if (ss > hor) break;
       var etk = n.t + n.d;
       var esSec = Tempo.toSec(etk);
-      var delay = (ss - nowSec) / speed;
+      var delay = (ss - candSec) / speed;
       var dur   = (esSec - ss) / speed;
       // When the pulse runs late the note may already be dead — count it as
       // passed immediately (it never renders, it already went by). Otherwise
       // push it so the renderer shows it and cleanup counts it as passed when
       // it expires. Never DROP notes: Passed must reach NC at song end.
-      if (esSec < nowSec - 0.05) {
+      if (esSec < candSec - 0.05 && !lmOn) {
         passedCount++;
       } else {
-        if (delay <= 0.05 && auCnt < AUDIO_PER_PULSE && fireOn) {
+        var lmMute = lmOn && LearningMode.shouldMuteNote && LearningMode.shouldMuteNote(n.n);
+        if (!lmOn && delay <= 0.05 && auCnt < AUDIO_PER_PULSE && fireOn) {
           fireOn(n.n, n.c, n.v, Math.max(0, delay), dur);
           auCnt++;
         }
         active.push({ note: n.n, channel: n.c, tick: n.t, endTick: etk,
                       startSec: ss, endSec: esSec, velocity: n.v,
-                      fired: (delay <= 0.05 && fireOn) });
+                      fired: (!lmOn && delay <= 0.05 && fireOn) || lmMute });
       }
       cursor++;
     }
+
+    // Learning Mode Wait-for-Note: stop the music cleanly on EVERY falling note
+    // before advancing tick or firing audio, clamping tick right onto the note!
+    if (lmOn && LearningMode.getHoldTick) {
+      var holdTick = LearningMode.getHoldTick(active, candSec);
+      if (holdTick >= 0) {
+        tick = holdTick;
+        tickStart = tick;
+        ctxBase = ctxNow + _startOffsetSec;
+        if (fireOff) {
+          for (var hi = 0; hi < active.length; hi++) {
+            try { fireOff(active[hi].note, active[hi].channel); } catch (eH) {}
+          }
+        }
+        audioActive = [];
+        return;
+      }
+    }
+
+    tick = candTick;
+    var nowSec = candSec;
 
     // Catch-up fire: a note first encountered beyond the 50ms window is
     // never revisited by the drain loop above, so it would sit unvoiced
@@ -209,6 +236,10 @@ var Sequencer = (function () {
         // duration is halved). Without this every catch-up fire at speed≠1
         // lands late/early and rings speed× too long/short.
         if (ca.fired || (ca.startSec - nowSec) / speed > 0.05) continue;
+        if (typeof LearningMode !== 'undefined' && LearningMode.shouldMuteNote && LearningMode.shouldMuteNote(ca.note)) {
+          ca.fired = true;
+          continue;
+        }
         if (auCnt >= AUDIO_PER_PULSE) break;
         fireOn(ca.note, ca.channel, ca.velocity,
                Math.max(0, (ca.startSec - nowSec) / speed),

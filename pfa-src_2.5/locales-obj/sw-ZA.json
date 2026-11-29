@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Kurasa"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Hali ya Kujifunza"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Chanzo cha Ingizo"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Hali ya Mazoezi"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Mkono"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Lingana Oktava"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Kichujio cha Kelele"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Cheza Mkono Mwingine Kiotomatiki"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Onyesha Lebo za Vitufe"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Maikrofoni"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Kibodi"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Subiri"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Mtiririko"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Oktava Yoyote"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Oktava Halisi"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Haiwezi kupakia faili za MIDI zenye noti zaidi ya 500,000 wakati Hali ya Kujifunza imewashwa."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Rangi ya Mpaka"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Kadi ya Alama"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Beji ya Maikrofoni"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Kichocheo cha Kucheza"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Rangi ya Noti Iliyosikika"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Rangi ya Mstari wa Kucheza"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Rangi ya Noti"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Kichwa"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Maudhui"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Urambazaji"
   }
 ]

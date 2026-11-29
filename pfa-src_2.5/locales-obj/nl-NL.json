@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Pagina’s"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Leermodus"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Invoerbron"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Oefenmodus"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Hand"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Octaafmatch"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Ruispoort"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Andere hand automatisch"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Toetslabels tonen"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Microfoon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Toetsenbord"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Wachten"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Doorlopend"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Elk octaaf"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Exact octaaf"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Kan geen MIDI-bestanden met meer dan 500.000 noten laden terwijl Leermodus is ingeschakeld."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Randkleur"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Scorekaart"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Microfoonbadge"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Speelmelding"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Kleur gehoorde noot"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Afspeellijnkleur"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Nootkleur"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Koptekst"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Inhoud"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigatie"
   }
 ]

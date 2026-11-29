@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Lehed"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Õpperežiim"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Sisendallikas"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Harjutusrežiim"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Käsi"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktaavi sobivus"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Müravärav"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Mängi teist kätt automaatselt"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Kuva klahvisildid"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Klaviatuur"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Oota"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Voog"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Mis tahes oktaav"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Täpne oktaav"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Õpperežiimis ei saa laadida üle 500 000 noodiga MIDI-faile."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Äärise värv"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Skoorikaart"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofoni silt"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Mänguviip"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Kuuldud noodi värv"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Esitusjoone värv"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Noodi värv"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Päis"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Sisu"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigeerimine"
   }
 ]

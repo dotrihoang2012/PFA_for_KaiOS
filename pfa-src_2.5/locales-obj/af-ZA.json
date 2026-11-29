@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Bladsye"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Leermodus"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Invoerbron"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Oefenmodus"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Hand"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktaafpassing"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Geraashek"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Speel ander hand outomaties"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Wys sleuteletikette"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofoon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Sleutelbord"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Wag"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Vloei"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Enige oktaaf"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Presiese oktaaf"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Kan nie MIDI-lêers met meer as 500 000 note laai terwyl Leermodus aan is nie."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Randkleur"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Tellingkaart"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofoon-kenteken"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Speel-aanwysing"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Gehoorde nootkleur"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Speellynkleur"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Nootkleur"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Koptekst"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Inhoud"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigasie"
   }
 ]

@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Puslapiai"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Mokymosi režimas"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Įvesties šaltinis"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Praktikos režimas"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Ranka"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktavos atitikimas"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Triukšmo slenkstis"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Automatiškai groti kita ranka"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Rodyti klavišų etiketes"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofonas"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Klaviatūra"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Laukti"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Srautas"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Bet kuri oktava"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Tiksli oktava"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Mokymosi režime negalima įkelti MIDI failų, kuriuose yra daugiau nei 500 000 natų."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Kraštinės spalva"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Taškų kortelė"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofono ženklelis"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Grojimo raginimas"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Išgirstos natos spalva"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Grojimo linijos spalva"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Natų spalva"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Antraštė"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Turinys"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigacija"
   }
 ]

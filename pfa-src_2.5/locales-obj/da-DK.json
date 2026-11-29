@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Sider"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Læringstilstand"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Inputkilde"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Øvelsestilstand"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Hånd"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktavmatch"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Støjgate"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Spil anden hånd automatisk"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Vis tastenavne"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Tastatur"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Vent"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Flow"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Enhver oktav"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Præcis oktav"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Kan ikke indlæse MIDI-filer med over 500.000 toner, mens læringstilstand er aktiveret."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Kantfarve"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Scorekort"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofonmærke"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Spilleprompt"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Farve på hørt tone"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Afspilningslinjefarve"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Nodefarve"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Overskrift"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Indhold"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigation"
   }
 ]

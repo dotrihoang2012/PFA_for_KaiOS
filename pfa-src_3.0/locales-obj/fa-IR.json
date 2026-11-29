@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "صفحه‌ها"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "حالت آموزش"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "منبع ورودی"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "حالت تمرین"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "دست"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "تطبیق اکتاو"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "فیلتر نویز"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "پخش خودکار دست دیگر"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "نمایش برچسب کلیدها"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "میکروفون"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "صفحه‌کلید"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "انتظار"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "پیوسته"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "هر اکتاو"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "اکتاو دقیق"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "در حالت آموزش نمی‌توان فایل‌های MIDI با بیش از ۵۰۰٬۰۰۰ نت را بارگیری کرد."
+  },
+  {
+    "$i": "border_color",
+    "$v": "رنگ حاشیه"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "کارت امتیاز"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "نشان میکروفون"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "اعلان نواختن"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "رنگ نت شنیده‌شده"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "رنگ خط پخش"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "رنگ نت‌ها"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "سربرگ"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "محتوا"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "ناوبری"
   }
 ]

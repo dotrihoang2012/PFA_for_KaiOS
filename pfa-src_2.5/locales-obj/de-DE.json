@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Seiten"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Lernmodus"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Eingabequelle"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Übungsmodus"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Hand"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktavabgleich"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Noise Gate"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Andere Hand automatisch"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Tastenbeschriftung"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Tastatur"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Warten"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Fluss"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Beliebige Oktave"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Exakte Oktave"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "MIDI-Dateien mit über 500.000 Noten können im Lernmodus nicht geladen werden."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Rahmenfarbe"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Punktekarte"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofon-Anzeige"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Spielhinweis"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Farbe gehörter Noten"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Abspiellinienfarbe"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Notenfarbe"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Kopfzeile"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Inhalt"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigation"
   }
 ]

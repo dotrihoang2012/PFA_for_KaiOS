@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "עמודים"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "מצב למידה"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "מקור קלט"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "מצב תרגול"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "יד"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "התאמת אוקטבה"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "סף רעש"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "נגן יד שנייה אוטומטית"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "הצג תוויות מקשים"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "מיקרופון"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "מקלדת"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "המתן"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "רציף"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "כל אוקטבה"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "אוקטבה מדויקת"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "לא ניתן לטעון קובצי MIDI עם יותר מ-500,000 תווים כאשר מצב למידה פעיל."
+  },
+  {
+    "$i": "border_color",
+    "$v": "צבע מסגרת"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "כרטיס ניקוד"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "תג מיקרופון"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "הנחיית נגינה"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "צבע תו שנשמע"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "צבע קו ניגון"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "צבע תווים"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "כותרת"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "תוכן"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "ניווט"
   }
 ]

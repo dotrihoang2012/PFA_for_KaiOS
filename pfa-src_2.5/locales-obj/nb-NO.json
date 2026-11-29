@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Sider"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Læringsmodus"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Inndatakilde"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Øvingsmodus"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Hånd"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktavtreff"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Støyport"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Spill annen hånd automatisk"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Vis tastetiketter"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Tastatur"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Vent"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Flyt"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Hvilken som helst oktav"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Eksakt oktav"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Kan ikke laste inn MIDI-filer med over 500 000 noter mens læringsmodus er aktivert."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Kantfarge"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Poengkort"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofonmerke"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Spillemelding"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Farge på hørt tone"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Avspillingslinjefarge"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Notefarge"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Topptekst"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Innhold"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigasjon"
   }
 ]

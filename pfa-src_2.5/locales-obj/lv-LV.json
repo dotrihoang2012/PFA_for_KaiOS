@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Lapas"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Mācīšanās režīms"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Ievades avots"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Vingrināšanās režīms"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Roka"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktāvas atbilstība"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Trokšņa slieksnis"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Automātiski spēlēt otru roku"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Rādīt taustiņu uzrakstus"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofons"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Tastatūra"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Gaidīt"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Plūsma"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Jebkura oktāva"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Precīza oktāva"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Mācīšanās režīmā nevar ielādēt MIDI failus ar vairāk nekā 500 000 notīm."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Apmales krāsa"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Rezultātu karte"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofona nozīmīte"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Spēlēšanas norāde"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Dzirdētās nots krāsa"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Atskaņošanas līnijas krāsa"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Nošu krāsa"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Galvene"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Saturs"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigācija"
   }
 ]

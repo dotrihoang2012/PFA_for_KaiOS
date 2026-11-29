@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "صفحات"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "سیکھنے کا موڈ"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "ان پٹ ذریعہ"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "مشق موڈ"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "ہاتھ"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "آکٹیو مطابقت"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "شور فلٹر"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "دوسرا ہاتھ خودکار چلائیں"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "کلید لیبل دکھائیں"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "مائیکروفون"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "کی پیڈ"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "انتظار"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "روانی"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "کوئی بھی آکٹیو"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "درست آکٹیو"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "سیکھنے کا موڈ فعال ہونے پر 500,000 سے زیادہ نوٹس والی MIDI فائلیں لوڈ نہیں کی جا سکتیں۔"
+  },
+  {
+    "$i": "border_color",
+    "$v": "بارڈر کا رنگ"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "اسکور کارڈ"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "مائیک بیج"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "پلے پرامپٹ"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "سنے گئے نوٹ کا رنگ"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "پلے ہیڈ کا رنگ"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "نوٹ کا رنگ"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "ہیڈر"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "مواد"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "نیویگیشن"
   }
 ]

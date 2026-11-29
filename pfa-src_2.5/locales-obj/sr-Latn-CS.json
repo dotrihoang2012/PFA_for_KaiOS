@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Stranice"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Režim učenja"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Izvor unosa"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Režim vežbe"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Ruka"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Podudaranje oktave"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Prag šuma"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Automatski sviraj drugu ruku"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Prikaži oznake tastera"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Tastatura"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Čekaj"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Tok"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Bilo koja oktava"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Tačna oktava"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Nije moguće učitati MIDI datoteke sa više od 500.000 nota dok je uključen režim učenja."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Boja okvira"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Kartica rezultata"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Oznaka mikrofona"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Uputstvo za sviranje"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Boja čute note"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Boja linije reprodukcije"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Boja nota"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Zaglavlje"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Sadržaj"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigacija"
   }
 ]

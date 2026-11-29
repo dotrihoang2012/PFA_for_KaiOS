@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Strony"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Tryb nauki"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Źródło wejścia"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Tryb ćwiczeń"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Ręka"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Dopasowanie oktawy"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Bramka szumów"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Automatycznie graj drugą ręką"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Pokaż etykiety klawiszy"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Klawiatura"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Czekaj"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Płynny"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Dowolna oktawa"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Dokładna oktawa"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Nie można wczytać plików MIDI powyżej 500 000 nut w trybie nauki."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Kolor obramowania"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Karta wyniku"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Znacznik mikrofonu"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Podpowiedź nuty"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Kolor usłyszanej nuty"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Kolor linii odtwarzania"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Kolor nut"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Nagłówek"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Treść"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Nawigacja"
   }
 ]

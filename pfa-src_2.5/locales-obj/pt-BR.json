@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Páginas"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Modo de aprendizado"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Fonte de entrada"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Modo de prática"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Mão"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Correspondência de oitava"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Filtro de ruído"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Tocar outra mão automaticamente"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Mostrar rótulos das teclas"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Microfone"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Teclado"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Esperar"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Contínuo"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Qualquer oitava"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Oitava exata"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Não é possível carregar arquivos MIDI com mais de 500.000 notas no modo de aprendizado."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Cor da borda"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Cartão de pontuação"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Selo do microfone"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Aviso de nota"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Cor da nota ouvida"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Cor da linha de reprodução"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Cor das notas"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Cabeçalho"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Conteúdo"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navegação"
   }
 ]

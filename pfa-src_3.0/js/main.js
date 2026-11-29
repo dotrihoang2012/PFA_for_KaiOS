@@ -1228,6 +1228,9 @@
     }
 
     var midiData = MidiParser.parseMIDI(arrayBuffer);
+    if (_rejectIfTooBigForLearning(midiData && midiData.notes ? midiData.notes.length : 0)) {
+      return;
+    }
     window._rawMidiBuffer = arrayBuffer;
     // Integrated source, deferred to post-parse (never during analyze): the
     // platform element first touches the MIDI once the song is loaded.
@@ -1358,6 +1361,7 @@
   }
 
   function _mediaPlay() {
+    if (typeof LearningMode !== 'undefined' && LearningMode.isEnabled && LearningMode.isEnabled(Store.getState())) return;
     if (!_mediaActive()) return;
     // A delayed (Media Delay) start is already pending — don't cancel it.
     // This happens when the Start Delay countdown ends while the media was
@@ -1472,6 +1476,7 @@
 
   function _integActive() {
     var st = Store.getState();
+    if (typeof LearningMode !== 'undefined' && LearningMode.isEnabled && LearningMode.isEnabled(st)) return false;
     return st.synthEngine === 'integrated' && !!_integUrl;
   }
   function _ensureIntegEl() {
@@ -2111,6 +2116,15 @@
       // 4. Keyboard strip (on top, just above the softkey overlay)
       Keyboard.draw(st, ctx, width, height);
 
+      // 4b. Learning Mode HUD + Mic pitch detector + target key highlight
+      if (typeof LearningMode !== 'undefined' && LearningMode.draw) {
+        if (LearningMode.isEnabled && LearningMode.isEnabled(st)) {
+          if (_integEl && !_integEl.paused) { try { _integEl.pause(); } catch (eI) {} }
+          if (_mediaEl && !_mediaEl.paused) { try { _mediaEl.pause(); } catch (eM) {} }
+        }
+        LearningMode.draw(st, ctx, width, height);
+      }
+
       // Middle C marker — a small gray dot centered on the Middle C (C4)
       // white key, sitting in the white-key area below the black keys
       // (like the reference 88-key strip). Controlled by Visual →
@@ -2543,9 +2557,26 @@
     try { console.log('[Main] big MIDI ' + sz + 'B on integrated → ' + target); } catch (e5) {}
   }
 
+  var LEARNING_MAX_NOTES = 500000;
+  function _rejectIfTooBigForLearning(noteCount) {
+    var stL = null;
+    try { stL = Store.getState(); } catch (e) {}
+    if (!stL || !stL.learningMode) return false;
+    if ((noteCount || 0) <= LEARNING_MAX_NOTES) return false;
+    hideParsing();
+    resetLoadOnError();
+    var msg = L10n.t('err_learning_too_many_notes',
+      'Cannot load MIDI files over 500,000 notes while Learning Mode is enabled.');
+    if (typeof showErrorDialog === 'function') {
+      try { showErrorDialog(msg, null, L10n.t('learning_mode', 'Learning Mode')); } catch (e2) {}
+    }
+    return true;
+  }
+
   function loadMIDIData(midiData) {
     _hotOpenPending = false; // a real file resolved the hot-open session
     var notes = midiData.notes || [];
+    if (_rejectIfTooBigForLearning(notes.length)) return;
     var tempo = midiData.tempo || [{ t: 0, u: 500000 }];
     var div   = midiData.div || 480;
 
@@ -2789,6 +2820,7 @@
 
   function loadBinaryNote(ns, displayName) {
     _hotOpenPending = false; // a real file resolved the hot-open session
+    if (_rejectIfTooBigForLearning(ns && ns.length ? ns.length : 0)) return;
     // Unconditional release: no .note is platform-playable, so any URL here
     // is stale (demo.mid / previous song) — it must never sound over these
     // visuals. (Covers converted + picked + hot-open binary opens alike.)

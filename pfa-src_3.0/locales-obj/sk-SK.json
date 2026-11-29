@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Stránky"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Režim učenia"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Zdroj vstupu"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Režim cvičenia"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Ruka"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Zhoda oktávy"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Šumová brána"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Automaticky hrať druhú ruku"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Zobraziť popisky kláves"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofón"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Klávesnica"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Čakať"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Plynule"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Akákoľvek oktáva"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Presná oktáva"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "V režime učenia nie je možné načítať súbory MIDI s viac ako 500 000 notami."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Farba okraja"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Karta skóre"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Štítok mikrofónu"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Výzva na hru"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Farba počutej noty"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Farba čiary prehrávania"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Farba nôt"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Hlavička"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Obsah"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigácia"
   }
 ]

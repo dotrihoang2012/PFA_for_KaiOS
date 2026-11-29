@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "পৃষ্ঠা"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "শেখার মোড"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "ইনপুট উৎস"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "অনুশীলন মোড"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "হাত"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "অক্টেভ মিল"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "নয়েজ গেট"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "অন্য হাত অটো-প্লে"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "কী লেবেল দেখান"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "মাইক্রোফোন"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "কীপ্যাড"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "অপেক্ষা"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "প্রবাহ"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "যেকোনো অক্টেভ"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "সঠিক অক্টেভ"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "শেখার মোড চালু থাকা অবস্থায় ৫০০,০০০-এর বেশি নোটের MIDI ফাইল লোড করা যাবে না।"
+  },
+  {
+    "$i": "border_color",
+    "$v": "বর্ডার রঙ"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "স্কোর কার্ড"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "মাইক ব্যাজ"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "প্লে প্রম্পট"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "শোনা নোটের রঙ"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "প্লেহেড রঙ"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "নোটের রঙ"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "হেডার"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "বিষয়বস্তু"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "নেভিগেশন"
   }
 ]

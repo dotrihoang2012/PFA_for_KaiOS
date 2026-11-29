@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Pages"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Learning Mode"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Input Source"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Practice Mode"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Hand"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Octave Match"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Noise Gate"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Auto-Play Other Hand"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Show Key Labels"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Microphone"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Keypad"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Wait"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Flow"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Any Octave"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Exact Octave"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Cannot load MIDI files over 500,000 notes while Learning Mode is enabled."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Border Color"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Score Card"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mic Badge"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Play Prompt"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Heard Note Color"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Playhead Color"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Note Color"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Header"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Content"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigation"
   }
 ]

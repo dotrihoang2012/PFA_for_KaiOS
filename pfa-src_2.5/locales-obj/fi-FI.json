@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Sivut"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Oppimistila"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Syöttölähde"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Harjoitustila"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Käsi"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktaavin täsmäys"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Kohinaportti"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Soita toinen käsi automaattisesti"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Näytä näppäintunnisteet"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofoni"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Näppäimistö"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Odota"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Virtaus"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Mikä tahansa oktaavi"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Tarkka oktaavi"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Yli 500 000 nuotin MIDI-tiedostoja ei voi ladata oppimistilassa."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Reunuksen väri"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Pistekortti"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofonimerkki"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Soittokehote"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Kuullun nuotin väri"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Toistoviivan väri"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Nuottien väri"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Otsikko"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Sisältö"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigointi"
   }
 ]

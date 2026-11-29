@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Halaman"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Mode Belajar"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Sumber Input"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Mode Latihan"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Tangan"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Cocokkan Oktaf"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Noise Gate"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Putar Tangan Lain Otomatis"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Tampilkan Label Tombol"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Keypad"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Tunggu"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Mengalir"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Oktaf Mana Saja"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Oktaf Tepat"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Tidak dapat memuat file MIDI lebih dari 500.000 not saat Mode Belajar aktif."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Warna Batas"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Kartu Skor"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Lencana Mikrofon"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Petunjuk Main"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Warna Not Terdengar"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Warna Garis Putar"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Warna Not"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Header"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Konten"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigasi"
   }
 ]

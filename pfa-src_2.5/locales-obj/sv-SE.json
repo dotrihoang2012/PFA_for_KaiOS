@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Sidor"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Inlärningsläge"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Inmatningskälla"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Övningsläge"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Hand"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktavmatchning"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Brusgrind"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Spela andra handen automatiskt"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Visa tangentetiketter"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Knappsats"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Vänta"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Flöde"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Valfri oktav"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Exakt oktav"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Kan inte ladda MIDI-filer med över 500 000 noter medan inlärningsläge är aktiverat."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Kantfärg"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Poängkort"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofonmärke"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Speluppmaning"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Färg på hörd ton"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Uppspelningslinjefärg"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Notfärg"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Sidhuvud"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Innehåll"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigering"
   }
 ]

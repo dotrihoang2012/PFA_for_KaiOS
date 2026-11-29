@@ -54,9 +54,44 @@ var Settings = (function () {
       pianoSize: 'piano_size',
       sheetMusic: 'sheet_music',
       sheetViewMode: 'sheet_view_mode',
-      sheetTheme: 'sheet_theme',
+      sheetBgColor: 'background_color',
+      sheetPlayheadColor: 'sheet_playhead_color',
+      sheetBorderColor: 'border_color',
+      sheetNoteColor: 'sheet_note_color',
       sheetHeight: 'sheet_height',
       sheetTrail: 'sheet_trail',
+      themeHeaderBg: 'background_color',
+      themeHeaderText: 'text_color',
+      themeContentBg: 'background_color',
+      themeContentText: 'text_color',
+      themeNavBg: 'background_color',
+      themeNavText: 'text_color',
+      learningMode: 'learning_mode',
+      learningInput: 'learning_input',
+      learningPractice: 'learning_practice',
+      learningHand: 'learning_hand',
+      learningOctave: 'learning_octave',
+      learningMicGate: 'learning_mic_gate',
+      learningAutoOther: 'learning_auto_other',
+      learningLabels: 'learning_labels',
+      lmHudFloating: 'infoFloating',
+      lmHudPos: 'infoPos',
+      lmHudBorder: 'infoBorder',
+      lmHudTextColor: 'text_color',
+      lmHudBgColor: 'background_color',
+      lmHudBorderColor: 'border_color',
+      lmMicFloating: 'infoFloating',
+      lmMicPos: 'infoPos',
+      lmMicBorder: 'infoBorder',
+      lmMicTextColor: 'text_color',
+      lmMicBgColor: 'background_color',
+      lmMicBorderColor: 'border_color',
+      lmPromptFloating: 'infoFloating',
+      lmPromptBorder: 'infoBorder',
+      lmPromptTextColor: 'text_color',
+      lmPromptBgColor: 'background_color',
+      lmPromptBorderColor: 'border_color',
+      lmHeardKeyColor: 'heard_note_color',
       view3d: 'view_3d',
       view3dFallOpacity: 'note_fall_fade',
       view3dKeyGlow: 'key_glow',
@@ -180,9 +215,38 @@ var Settings = (function () {
       pianoSize:    'big',     // 'big' | 'small' | 'none'
       sheetMusic:   false,     // scrolling Grand Staff sheet music at top
       sheetViewMode: 'live',   // 'live' | 'pages'
-      sheetTheme:   'light',   // 'light' | 'dark'
+      sheetBgColor:       '#ecece6',
+      sheetPlayheadColor: '#b71c1c',
+      sheetBorderColor:   '#4a4a4a',
+      sheetNoteColor:     '#111111',
       sheetHeight:  'medium',  // 'small' | 'medium' | 'large'
       sheetTrail:   1.0,       // Sheet Music scroll trail, 0.1 .. 8.0
+      learningMode:      false,   // Interactive Learning Mode (default Off)
+      learningInput:     'mic',   // 'mic' | 'keypad'
+      learningPractice:  'wait',  // 'wait' | 'flow'
+      learningHand:      'both',  // 'both' | 'right' | 'left'
+      learningOctave:    'any',   // 'any' | 'exact'
+      learningMicGate:   18,      // Mic noise gate %, 5 .. 60
+      learningAutoOther: true,    // Auto-play the non-practiced hand
+      learningLabels:    true,    // Show note/key labels on target keys
+      lmHudFloating:     false,
+      lmHudPos:          'left',
+      lmHudBorder:       true,
+      lmHudTextColor:    '#ffffff',
+      lmHudBgColor:      'rgba(0, 0, 0, 0.85)',
+      lmHudBorderColor:  '#ffffff',
+      lmMicFloating:     false,
+      lmMicPos:          'right',
+      lmMicBorder:       true,
+      lmMicTextColor:    '#ffffff',
+      lmMicBgColor:      'rgba(0, 0, 0, 0.85)',
+      lmMicBorderColor:  '#ffffff',
+      lmPromptFloating:  true,
+      lmPromptBorder:    true,
+      lmPromptTextColor: '#ffffff',
+      lmPromptBgColor:   'rgba(0, 0, 0, 0.90)',
+      lmPromptBorderColor: '#ffffff',
+      lmHeardKeyColor:   'rgba(255, 255, 255, 0.85)',
       view3d:       'both',    // 'keyboard' | 'notefall' | 'both' | 'none'
       view3dFallOpacity: 100,  // Note-fall fade in 3D mode, 0..100 (0 = no fade)
       view3dKeyGlow: true,     // 3D keyboard impact glow on/off
@@ -200,7 +264,13 @@ var Settings = (function () {
     sys: {
       autoFullscreen: false,   // enter fullscreen automatically on launch
       autoRotate:     false,   // rotate to landscape automatically on launch
-      focusColor:     '#0066cc', // focus highlight RGBA color
+      focusColor:       '#0066cc', // focus highlight RGBA color
+      themeHeaderBg:    '#cccccc', // header background RGBA color
+      themeHeaderText:  '#323232', // header text RGBA color
+      themeContentBg:   '#ffffff', // content background RGBA color
+      themeContentText: '#323232', // content text RGBA color
+      themeNavBg:       '#cccccc', // softkey/navigation background RGBA color
+      themeNavText:     '#323232', // softkey/navigation text RGBA color
       autoLang:       true,    // follow the system language (true) or a fixed one
       language:       '',      // chosen locale code (used only when autoLang is false)
     }
@@ -331,9 +401,10 @@ var Settings = (function () {
         } },
     ],
     hub: [
-      { key: 'system',    l10nKey: 'system_settings',  label: 'System',    type: 'sub', subkind: 'system' },
-      { key: 'visual',    l10nKey: 'visual_settings',  label: 'Visual',    type: 'sub', subkind: 'visual' },
-      { key: 'synth',     l10nKey: 'synth_settings',   label: 'Synth',     type: 'sub', subkind: 'synth' },
+      { key: 'system',    l10nKey: 'system_settings',  label: 'System',        type: 'sub', subkind: 'system' },
+      { key: 'visual',    l10nKey: 'visual_settings',  label: 'Visual',        type: 'sub', subkind: 'visual' },
+      { key: 'synth',     l10nKey: 'synth_settings',   label: 'Synth',         type: 'sub', subkind: 'synth' },
+      { key: 'learning',  l10nKey: 'learning_mode',    label: 'Learning Mode', type: 'sub', subkind: 'learning' },
     ]
   };
 
@@ -568,9 +639,38 @@ var Settings = (function () {
       pianoSize:     _values.visual.pianoSize,
       sheetMusic:    !!_values.visual.sheetMusic,
       sheetViewMode: _values.visual.sheetViewMode || 'live',
-      sheetTheme:    _values.visual.sheetTheme || 'light',
+      sheetBgColor:       _values.visual.sheetBgColor || DEFAULTS.visual.sheetBgColor,
+      sheetPlayheadColor: _values.visual.sheetPlayheadColor || DEFAULTS.visual.sheetPlayheadColor,
+      sheetBorderColor:   _values.visual.sheetBorderColor || DEFAULTS.visual.sheetBorderColor,
+      sheetNoteColor:     _values.visual.sheetNoteColor || DEFAULTS.visual.sheetNoteColor,
       sheetHeight:   _values.visual.sheetHeight || 'medium',
       sheetTrail:    (_values.visual.sheetTrail != null && isFinite(_values.visual.sheetTrail)) ? _values.visual.sheetTrail : 1.0,
+      learningMode:      !!_values.visual.learningMode,
+      learningInput:     _values.visual.learningInput || 'mic',
+      learningPractice:  _values.visual.learningPractice || 'wait',
+      learningHand:      _values.visual.learningHand || 'both',
+      learningOctave:    _values.visual.learningOctave || 'any',
+      learningMicGate:   (_values.visual.learningMicGate != null && isFinite(_values.visual.learningMicGate)) ? _values.visual.learningMicGate : 18,
+      learningAutoOther: _values.visual.learningAutoOther !== false,
+      learningLabels:    _values.visual.learningLabels !== false,
+      lmHudFloating:     !!_values.visual.lmHudFloating,
+      lmHudPos:          _values.visual.lmHudPos || 'left',
+      lmHudBorder:       _values.visual.lmHudBorder !== false,
+      lmHudTextColor:    _values.visual.lmHudTextColor || DEFAULTS.visual.lmHudTextColor,
+      lmHudBgColor:      _values.visual.lmHudBgColor || DEFAULTS.visual.lmHudBgColor,
+      lmHudBorderColor:  _values.visual.lmHudBorderColor || DEFAULTS.visual.lmHudBorderColor,
+      lmMicFloating:     !!_values.visual.lmMicFloating,
+      lmMicPos:          _values.visual.lmMicPos || 'right',
+      lmMicBorder:       _values.visual.lmMicBorder !== false,
+      lmMicTextColor:    _values.visual.lmMicTextColor || DEFAULTS.visual.lmMicTextColor,
+      lmMicBgColor:      _values.visual.lmMicBgColor || DEFAULTS.visual.lmMicBgColor,
+      lmMicBorderColor:  _values.visual.lmMicBorderColor || DEFAULTS.visual.lmMicBorderColor,
+      lmPromptFloating:  _values.visual.lmPromptFloating !== false,
+      lmPromptBorder:    _values.visual.lmPromptBorder !== false,
+      lmPromptTextColor: _values.visual.lmPromptTextColor || DEFAULTS.visual.lmPromptTextColor,
+      lmPromptBgColor:   _values.visual.lmPromptBgColor || DEFAULTS.visual.lmPromptBgColor,
+      lmPromptBorderColor: _values.visual.lmPromptBorderColor || DEFAULTS.visual.lmPromptBorderColor,
+      lmHeardKeyColor:   _values.visual.lmHeardKeyColor || DEFAULTS.visual.lmHeardKeyColor,
       view3d:        _values.visual.view3d,
       view3dFallOpacity: _values.visual.view3dFallOpacity,
       view3dKeyGlow: _values.visual.view3dKeyGlow,
@@ -644,7 +744,26 @@ var Settings = (function () {
    * @param group   'midi' | 'visual'
    * @param onClose Optional callback fired when overlay closes
    */
+  var _learningDirect = false;
+
   function open(group, onClose) {
+    if (group === 'learning') {
+      if (_sub) {
+        var soL = document.getElementById('subsettings-overlay');
+        if (soL) soL.classList.add('hidden');
+        _sub = null;
+      }
+      _openGroup = 'visual';
+      _focusIdx = 0;
+      _hubReturn = false;
+      _groupReturn = null;
+      _onCloseCb = onClose || null;
+      _learningDirect = true;
+      openSub('learning', 'learning', L10n.t('learning_mode', 'Learning Mode'));
+      if (typeof window.updateSoftkeys === 'function') window.updateSoftkeys();
+      return;
+    }
+    _learningDirect = false;
     if (group !== 'hub' && group !== 'midi' && group !== 'visual' && group !== 'dev' && group !== 'sys') {
       console.error('[Settings] unknown group: ' + group);
       return;
@@ -794,18 +913,40 @@ var Settings = (function () {
     if (key === 'pianoColorHex') return DEFAULTS.visual.pianoColorHex;
     if (key === 'loadBarColor')  return DEFAULTS.visual.loadBarColor;
     if (key === 'focusColor')    return DEFAULTS.sys.focusColor;
+    if (key === 'themeHeaderBg')    return DEFAULTS.sys.themeHeaderBg;
+    if (key === 'themeHeaderText')  return DEFAULTS.sys.themeHeaderText;
+    if (key === 'themeContentBg')   return DEFAULTS.sys.themeContentBg;
+    if (key === 'themeContentText') return DEFAULTS.sys.themeContentText;
+    if (key === 'themeNavBg')       return DEFAULTS.sys.themeNavBg;
+    if (key === 'themeNavText')     return DEFAULTS.sys.themeNavText;
+    if (key === 'sheetBgColor')       return DEFAULTS.visual.sheetBgColor;
+    if (key === 'sheetPlayheadColor') return DEFAULTS.visual.sheetPlayheadColor;
+    if (key === 'sheetBorderColor')   return DEFAULTS.visual.sheetBorderColor;
+    if (key === 'sheetNoteColor')     return DEFAULTS.visual.sheetNoteColor;
     if (key === 'pctColor')      return DEFAULTS.visual.pctColor;
     if (key === 'dialogTextColor') return DEFAULTS.visual.dialogTextColor;
     if (key === 'dialogBgColor')   return DEFAULTS.visual.dialogBgColor;
     if (key === 'view3dGlowColor') return DEFAULTS.visual.view3dGlowColor;
+    if (key === 'lmHudTextColor')      return DEFAULTS.visual.lmHudTextColor;
+    if (key === 'lmHudBgColor')        return DEFAULTS.visual.lmHudBgColor;
+    if (key === 'lmHudBorderColor')    return DEFAULTS.visual.lmHudBorderColor;
+    if (key === 'lmMicTextColor')      return DEFAULTS.visual.lmMicTextColor;
+    if (key === 'lmMicBgColor')        return DEFAULTS.visual.lmMicBgColor;
+    if (key === 'lmMicBorderColor')    return DEFAULTS.visual.lmMicBorderColor;
+    if (key === 'lmPromptTextColor')   return DEFAULTS.visual.lmPromptTextColor;
+    if (key === 'lmPromptBgColor')     return DEFAULTS.visual.lmPromptBgColor;
+    if (key === 'lmPromptBorderColor') return DEFAULTS.visual.lmPromptBorderColor;
+    if (key === 'lmHeardKeyColor')     return DEFAULTS.visual.lmHeardKeyColor;
     return null;
   }
 
-  /** Resolve the effective CSS color for a key (null â†’ --theme-bg). */
+  /** Resolve the effective CSS color for a key (null → --theme-bg). */
   function colorCurrentValue(key) {
-    var v = (key === 'focusColor') ? (_values.sys.focusColor || _values.visual.focusColor) : _values.visual[key];
+    var isSysCol = (key === 'focusColor' || key.indexOf('theme') === 0);
+    var v = isSysCol ? ((_values.sys && _values.sys[key]) || _values.visual[key]) : _values.visual[key];
     if (v) return v;
-    if (key === 'focusColor') return '#0066cc';
+    var defC = colorDefault(key);
+    if (defC) return defC;
     try {
       return getComputedStyle(document.documentElement)
         .getPropertyValue('--theme-bg').trim() || '#0a0a0a';
@@ -936,9 +1077,12 @@ var Settings = (function () {
       // Note Color Settings â€” palette selection page.
       buildPalettePage(list);
     } else if (kind === 'piano') {
-      // Piano Settings â€” grouped Show Note Labels / Keyboard Range /
+      // Piano Settings — grouped Show Note Labels / Keyboard Range /
       // Bar Color / Piano Color / Piano Size page.
       buildPianoPage(list);
+    } else if (kind === 'learning') {
+      if (header) header.textContent = L10n.t('learning_mode', 'Learning Mode');
+      buildLearningPage(list);
     } else if (kind === 'general') {
       // General settings â€” Speed / Note Trail / Start Delay / Auto Play /
       // Show Dialog / Show OSD / Background.
@@ -1141,7 +1285,27 @@ var Settings = (function () {
       dialogTextColor:  'dialog_text_color',
       dialogBgColor:    'dialog_bg_color',
       view3dGlowColor:  'effects_colors',
-      pctColor:         'pct_text_color'
+      pctColor:         'pct_text_color',
+      lmHudTextColor:      'text_color',
+      lmHudBgColor:        'background_color',
+      lmHudBorderColor:    'border_color',
+      lmMicTextColor:      'text_color',
+      lmMicBgColor:        'background_color',
+      lmMicBorderColor:    'border_color',
+      lmPromptTextColor:   'text_color',
+      lmPromptBgColor:     'background_color',
+      lmPromptBorderColor: 'border_color',
+      lmHeardKeyColor:     'heard_note_color',
+      sheetBgColor:        'background_color',
+      sheetPlayheadColor:  'sheet_playhead_color',
+      sheetBorderColor:    'border_color',
+      sheetNoteColor:      'sheet_note_color',
+      themeHeaderBg:       'background_color',
+      themeHeaderText:     'text_color',
+      themeContentBg:      'background_color',
+      themeContentText:    'text_color',
+      themeNavBg:          'background_color',
+      themeNavText:        'text_color'
     };
     var fallbacks = {
       kbRange:          'Keyboard Range',
@@ -1156,7 +1320,27 @@ var Settings = (function () {
       dialogTextColor:  'Text Color',
       dialogBgColor:    'Background Color',
       view3dGlowColor:  'Effects Colors',
-      pctColor:         'Percentage Color'
+      pctColor:         'Percentage Color',
+      lmHudTextColor:      'Text Color',
+      lmHudBgColor:        'Background Color',
+      lmHudBorderColor:    'Border Color',
+      lmMicTextColor:      'Text Color',
+      lmMicBgColor:        'Background Color',
+      lmMicBorderColor:    'Border Color',
+      lmPromptTextColor:   'Text Color',
+      lmPromptBgColor:     'Background Color',
+      lmPromptBorderColor: 'Border Color',
+      lmHeardKeyColor:     'Heard Note Color',
+      sheetBgColor:        'Background Color',
+      sheetPlayheadColor:  'Playhead Color',
+      sheetBorderColor:    'Border Color',
+      sheetNoteColor:      'Note Color',
+      themeHeaderBg:       'Background Color',
+      themeHeaderText:     'Text Color',
+      themeContentBg:      'Background Color',
+      themeContentText:    'Text Color',
+      themeNavBg:          'Background Color',
+      themeNavText:        'Text Color'
     };
     var l10nKey = map[key] || key;
     return L10n.t(l10nKey, fallbacks[key] || key);
@@ -1189,6 +1373,7 @@ var Settings = (function () {
         : (_sub.kind === 'loadingBar') ? 'loadingBar'
         : (_sub.kind === 'dialog') ? 'dialog'
         : (_sub.kind === 'themeSettings') ? 'themeSettings'
+        : (_sub.kind === 'learning') ? 'learning'
         : 'piano';
       openSub(item.type === 'sub' ? 'range' : 'color', item.key, getDrillLabel(item.key));
       if (_sub) _sub.returnTo = retKind;
@@ -1221,6 +1406,42 @@ var Settings = (function () {
     var wasFromBools = _subReturn === 'bools';
     var returnFocusKey = _sub ? _sub.key : null;
     _sub = null;
+
+    if (_subReturn === 'learning') {
+      var listLmBack = document.getElementById('subsettings-list');
+      if (listLmBack) {
+        while (listLmBack.firstChild) listLmBack.removeChild(listLmBack.firstChild);
+        _sub = { kind: 'learning', key: 'learning', items: [], focusIdx: 0, ui: {} };
+        buildLearningPage(listLmBack);
+        var ovLm = document.getElementById('subsettings-overlay');
+        if (ovLm) {
+          ovLm.classList.remove('hidden');
+          var hLm = ovLm.querySelector('header');
+          if (hLm) hLm.textContent = L10n.t('learning_mode', 'Learning Mode');
+        }
+        if (returnFocusKey) {
+          for (var lmi = 0; lmi < _sub.items.length; lmi++) {
+            if (_sub.items[lmi].key === returnFocusKey || _sub.items[lmi].part === returnFocusKey) {
+              _sub.focusIdx = lmi;
+              break;
+            }
+          }
+        }
+        paintSubFocus();
+      }
+      if (typeof window.updateSoftkeys === 'function') window.updateSoftkeys();
+      return;
+    }
+
+    if (_learningDirect) {
+      _learningDirect = false;
+      _openGroup = null;
+      var cbL = _onCloseCb;
+      _onCloseCb = null;
+      if (cbL) cbL();
+      if (typeof window.updateSoftkeys === 'function') window.updateSoftkeys();
+      return;
+    }
 
     function restoreSubHeader(ov, key, fallbackL10n, fallbackLabel) {
       if (!ov) return;
@@ -1549,26 +1770,61 @@ var Settings = (function () {
   }
 
   /** Dynamically apply custom focus highlight color to CSS variable. */
-  function applyFocusColor(color) {
-    var c = color || (_values.sys && _values.sys.focusColor) || '#0066cc';
+  function applyUiTheme(focusOverride) {
+    var sys = _values.sys || {};
+    var vis = _values.visual || {};
+    var focus = focusOverride || sys.focusColor || vis.focusColor || '#0066cc';
+    var hBg   = sys.themeHeaderBg || vis.themeHeaderBg || '#cccccc';
+    var hText = sys.themeHeaderText || vis.themeHeaderText || '#323232';
+    var cBg   = sys.themeContentBg || vis.themeContentBg || '#ffffff';
+    var cText = sys.themeContentText || vis.themeContentText || '#323232';
+    var nBg   = sys.themeNavBg || vis.themeNavBg || '#cccccc';
+    var nText = sys.themeNavText || vis.themeNavText || '#323232';
     try {
-      document.documentElement.style.setProperty('--color-focus', c);
+      var root = document.documentElement.style;
+      root.setProperty('--color-focus', focus);
+      root.setProperty('--softkeybar-background-color', nBg);
+      root.setProperty('--softkey-color', nText);
+      var stEl = document.getElementById('pfa-ui-theme');
+      if (!stEl) {
+        stEl = document.createElement('style');
+        stEl.id = 'pfa-ui-theme';
+        (document.head || document.documentElement).appendChild(stEl);
+      }
+      stEl.textContent =
+        '.kai-om > header, .kai-dialog .kai-dialog-header, .kai-header-bg { background: ' + hBg + ' !important; color: ' + hText + ' !important; }\n' +
+        '.kai-header-bg h1 { color: ' + hText + ' !important; }\n' +
+        '#menu-overlay .kai-om, #settings-overlay .kai-om, #subsettings-overlay .kai-om, ' +
+        '#menu-overlay .kai-om > nav, #settings-overlay .kai-om > nav, #subsettings-overlay .kai-om > nav, ' +
+        '#settings-list, #subsettings-list, .kai-dialog .kai-dialog-container { background: ' + cBg + ' !important; }\n' +
+        '.kai-om-item, .setting-row, .setting-row-slider { background: ' + cBg + '; color: ' + cText + '; }\n' +
+        '.setting-row-label, .setting-row-value, .setting-row-slider-header, .setting-row-slider-tracker, .kai-dialog .kai-dialog-content p { color: ' + cText + '; }\n' +
+        '.kai-om-item.focused, .kai-om-item:focus, .setting-row.focused, .setting-row-slider.focused { background: ' + focus + ' !important; color: #ffffff !important; }\n' +
+        '.setting-row.focused .setting-row-label, .setting-row.focused .setting-row-value, ' +
+        '.setting-row-slider.focused .setting-row-slider-header, .setting-row-slider.focused .setting-row-slider-tracker { color: #ffffff !important; }\n' +
+        '.kai-softkey { background-color: ' + nBg + ' !important; color: ' + nText + ' !important; }\n' +
+        '.kai-softkey .sk-left, .kai-softkey .sk-center, .kai-softkey .sk-right { color: ' + nText + ' !important; }\n';
     } catch (e) {}
   }
+  function applyFocusColor(color) {
+    applyUiTheme(color);
+  }
   window.applyFocusColor = applyFocusColor;
+  window.applyUiTheme = applyUiTheme;
 
   /** Live-apply the working color to Store + persistence. */
   function applyColorLive() {
     if (!_sub || _sub.kind !== 'color') return;
     var css = rgbToCss(_sub.rgb);
-    if (_openGroup === 'sys' || _sub.key === 'focusColor') {
+    var isSysThemeKey = (_sub.key === 'focusColor' || _sub.key.indexOf('theme') === 0);
+    if (_openGroup === 'sys' || isSysThemeKey) {
       if (!_values.sys) _values.sys = {};
       _values.sys[_sub.key] = css;
     }
     _values.visual[_sub.key] = css;
-    Store.setState(_mapToStore(_openGroup, _sub.key, css));
-    if (_sub.key === 'focusColor') {
-      applyFocusColor(css);
+    Store.setState(_mapToStore(_openGroup === 'sys' ? 'visual' : _openGroup, _sub.key, css));
+    if (isSysThemeKey) {
+      applyUiTheme();
     }
     if (_sub.key === 'loadBarColor' || _sub.key === 'pctBarVisible' || _sub.key === 'loadAnimated' || _sub.key === 'pctColor') {
       if (typeof window.applyParseBarStyle === 'function') {
@@ -1636,9 +1892,8 @@ var Settings = (function () {
       if (_sub.kind === 'range') {
         var cur = (item.part === 'start') ? _values.visual.kbStart : _values.visual.kbEnd;
         applyRangeValue(item.part, cur + dir);
-      } else if (_sub.kind === 'general' || _sub.kind === 'piano') {
-        // Speed / Note Trail / Start Delay â€” walk the numeric value
-        // (same stepping/snap as the old group-page number rows).
+      } else if (_sub.kind === 'general' || _sub.kind === 'piano' || _sub.kind === 'learning') {
+        // Speed / Note Trail / Start Delay / Sheet Trail / Mic Gate
         var gsl = _sub.ui[item.part];
         if (!gsl) return;
         var nv = parseFloat(gsl.input.value) + dir * gsl.step;
@@ -1652,7 +1907,7 @@ var Settings = (function () {
           if (prec > 0) nv = parseFloat(nv.toFixed(prec));
         }
         _values.visual[item.part] = nv;
-        Store.setState(_mapToStore(_openGroup, item.part, nv));
+        Store.setState(_mapToStore(_sub.kind === 'learning' ? 'visual' : _openGroup, item.part, nv));
         save();
         syncSubSlider(gsl, nv);
       } else {
@@ -1709,7 +1964,15 @@ var Settings = (function () {
       return;
     }
     if (item.type === 'bool') {
-      // Booleans are Left/Right only â€” Enter never toggles them.
+      if (_sub.kind === 'learning') {
+        toggleSubBool(item.part);
+        return;
+      }
+      // Booleans are Left/Right only — Enter never toggles them.
+      return;
+    }
+    if (item.type === 'enum' && _sub.kind === 'learning') {
+      cycleSubEnum(item, 1);
       return;
     }
     if (item.type === 'action') {
@@ -1814,7 +2077,13 @@ var Settings = (function () {
         syncSubSlider(_sub.ui.a, _sub.rgb.a);
       }
       _values.visual[_sub.key] = dflt; // may be null (= theme)
-      Store.setState(_mapToStore(_openGroup, _sub.key, dflt));
+      var isSysDflt = (_sub.key === 'focusColor' || _sub.key.indexOf('theme') === 0);
+      if (isSysDflt) {
+        if (!_values.sys) _values.sys = {};
+        _values.sys[_sub.key] = dflt;
+        applyUiTheme();
+      }
+      Store.setState(_mapToStore(_openGroup === 'sys' ? 'visual' : _openGroup, _sub.key, dflt));
       if (_sub.key === 'pianoColorHex' &&
           typeof Keyboard !== 'undefined' && Keyboard.rebuild) {
         Keyboard.rebuild();
@@ -2106,8 +2375,6 @@ var Settings = (function () {
     addSubRow(listEl, 'bool', 'sheetMusic', 'Sheet Music');
     addSubRow(listEl, 'enum', 'sheetViewMode', 'View Mode',
       [['live', 'Live'], ['pages', 'Pages']]);
-    addSubRow(listEl, 'enum', 'sheetTheme', 'Sheet Theme',
-      [['light', 'Light'], ['dark', 'Dark']]);
     addSubRow(listEl, 'enum', 'sheetHeight', 'Sheet Height',
       [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']]);
     var stVal = (_values.visual.sheetTrail != null && isFinite(_values.visual.sheetTrail)) ? _values.visual.sheetTrail : 1.0;
@@ -2118,6 +2385,116 @@ var Settings = (function () {
       function (v) { return v.toFixed(1); }
     );
     _sub.items.push({ type: 'slider', part: 'sheetTrail' });
+    addSubRow(listEl, 'color', 'sheetBgColor', 'Background Color', null, function () {
+      return _values.visual.sheetBgColor || DEFAULTS.visual.sheetBgColor;
+    });
+    addSubRow(listEl, 'color', 'sheetPlayheadColor', 'Playhead Color', null, function () {
+      return _values.visual.sheetPlayheadColor || DEFAULTS.visual.sheetPlayheadColor;
+    });
+    addSubRow(listEl, 'color', 'sheetBorderColor', 'Border Color', null, function () {
+      return _values.visual.sheetBorderColor || DEFAULTS.visual.sheetBorderColor;
+    });
+    addSubRow(listEl, 'color', 'sheetNoteColor', 'Note Color', null, function () {
+      return _values.visual.sheetNoteColor || DEFAULTS.visual.sheetNoteColor;
+    });
+  }
+
+  /**
+   * Build the Learning Mode settings page.
+   * Master toggle defaults to Off; when On, reveals Input Source (Mic/Keypad),
+   * Practice Mode (Wait/Flow), Hand, Octave Match, Noise Gate, Auto-Play & Labels.
+   */
+  function buildLearningPage(listEl) {
+    _sub.items = [];
+    _sub.ui.boolRows = {};
+    addSubRow(listEl, 'bool', 'learningMode', 'Learning Mode');
+    if (!_values.visual.learningMode) return;
+
+    addSubRow(listEl, 'enum', 'learningInput', 'Input Source',
+      [['mic', 'Microphone'], ['keypad', 'Keypad']]);
+    addSubRow(listEl, 'enum', 'learningPractice', 'Practice Mode',
+      [['wait', 'Wait'], ['flow', 'Flow']]);
+    addSubRow(listEl, 'enum', 'learningHand', 'Hand',
+      [['right', 'Right'], ['left', 'Left'], ['both', 'Both']]);
+
+    if ((_values.visual.learningInput || 'mic') === 'mic') {
+      addSubRow(listEl, 'enum', 'learningOctave', 'Octave Match',
+        [['any', 'Any Octave'], ['exact', 'Exact Octave']]);
+      var mgVal = (_values.visual.learningMicGate != null && isFinite(_values.visual.learningMicGate))
+        ? _values.visual.learningMicGate : 18;
+      _sub.ui.learningMicGate = buildSubSliderRow(
+        listEl,
+        L10n.t('learning_mic_gate', 'Noise Gate'),
+        5, 60, 1, mgVal,
+        function (v) { return Math.round(v) + '%'; }
+      );
+      _sub.items.push({ type: 'slider', part: 'learningMicGate' });
+    }
+
+    addSubRow(listEl, 'bool', 'learningAutoOther', 'Auto-Play Other Hand');
+    addSubRow(listEl, 'bool', 'learningLabels', 'Show Key Labels');
+    addSubRow(listEl, 'color', 'lmHeardKeyColor', 'Heard Note Color', null, function () {
+      return _values.visual.lmHeardKeyColor || DEFAULTS.visual.lmHeardKeyColor;
+    });
+
+    function lmSep(key, fallback) {
+      var s = document.createElement('div');
+      s.className = 'kai-separator';
+      var st = document.createElement('span');
+      st.className = 'kai-separator-text';
+      st.textContent = L10n.t(key, fallback);
+      s.appendChild(st);
+      listEl.appendChild(s);
+    }
+
+    lmSep('sep_score_card', 'Score Card');
+    addSubRow(listEl, 'bool', 'lmHudFloating', 'Floating');
+    addSubRow(listEl, 'enum', 'lmHudPos', 'Position',
+      [['left', 'Left'], ['right', 'Right']]);
+    addSubRow(listEl, 'bool', 'lmHudBorder', 'Border');
+    if (_values.visual.lmHudBorder !== false) {
+      addSubRow(listEl, 'color', 'lmHudBorderColor', 'Border Color', null, function () {
+        return _values.visual.lmHudBorderColor || DEFAULTS.visual.lmHudBorderColor;
+      });
+    }
+    addSubRow(listEl, 'color', 'lmHudTextColor', 'Text Color', null, function () {
+      return _values.visual.lmHudTextColor || DEFAULTS.visual.lmHudTextColor;
+    });
+    addSubRow(listEl, 'color', 'lmHudBgColor', 'Background Color', null, function () {
+      return _values.visual.lmHudBgColor || DEFAULTS.visual.lmHudBgColor;
+    });
+
+    lmSep('sep_mic_badge', 'Mic Badge');
+    addSubRow(listEl, 'bool', 'lmMicFloating', 'Floating');
+    addSubRow(listEl, 'enum', 'lmMicPos', 'Position',
+      [['left', 'Left'], ['right', 'Right']]);
+    addSubRow(listEl, 'bool', 'lmMicBorder', 'Border');
+    if (_values.visual.lmMicBorder !== false) {
+      addSubRow(listEl, 'color', 'lmMicBorderColor', 'Border Color', null, function () {
+        return _values.visual.lmMicBorderColor || DEFAULTS.visual.lmMicBorderColor;
+      });
+    }
+    addSubRow(listEl, 'color', 'lmMicTextColor', 'Text Color', null, function () {
+      return _values.visual.lmMicTextColor || DEFAULTS.visual.lmMicTextColor;
+    });
+    addSubRow(listEl, 'color', 'lmMicBgColor', 'Background Color', null, function () {
+      return _values.visual.lmMicBgColor || DEFAULTS.visual.lmMicBgColor;
+    });
+
+    lmSep('sep_play_prompt', 'Play Prompt');
+    addSubRow(listEl, 'bool', 'lmPromptFloating', 'Floating');
+    addSubRow(listEl, 'bool', 'lmPromptBorder', 'Border');
+    if (_values.visual.lmPromptBorder !== false) {
+      addSubRow(listEl, 'color', 'lmPromptBorderColor', 'Border Color', null, function () {
+        return _values.visual.lmPromptBorderColor || DEFAULTS.visual.lmPromptBorderColor;
+      });
+    }
+    addSubRow(listEl, 'color', 'lmPromptTextColor', 'Text Color', null, function () {
+      return _values.visual.lmPromptTextColor || DEFAULTS.visual.lmPromptTextColor;
+    });
+    addSubRow(listEl, 'color', 'lmPromptBgColor', 'Background Color', null, function () {
+      return _values.visual.lmPromptBgColor || DEFAULTS.visual.lmPromptBgColor;
+    });
   }
 
   /**
@@ -2312,11 +2689,41 @@ var Settings = (function () {
     _sub.ui.boolRows = {};
     _sub.focusIdx = 0;
 
-    addSubRow(listEl, 'color', 'focusColor', 'Focus Color', null, function () {
-      return _values.sys.focusColor || _values.visual.focusColor || '#0066cc';
+    function thSep(key, fallback) {
+      var s = document.createElement('div');
+      s.className = 'kai-separator';
+      var st = document.createElement('span');
+      st.className = 'kai-separator-text';
+      st.textContent = L10n.t(key, fallback);
+      s.appendChild(st);
+      listEl.appendChild(s);
+    }
+
+    thSep('sep_theme_header', 'Header');
+    addSubRow(listEl, 'color', 'themeHeaderBg', 'Background Color', null, function () {
+      return (_values.sys && _values.sys.themeHeaderBg) || DEFAULTS.sys.themeHeaderBg;
     });
-    addSubRow(listEl, 'color', 'loadBarColor', 'Loading Color', null, function () {
-      return _values.visual.loadBarColor || '#0088FF';
+    addSubRow(listEl, 'color', 'themeHeaderText', 'Text Color', null, function () {
+      return (_values.sys && _values.sys.themeHeaderText) || DEFAULTS.sys.themeHeaderText;
+    });
+
+    thSep('sep_theme_content', 'Content');
+    addSubRow(listEl, 'color', 'themeContentBg', 'Background Color', null, function () {
+      return (_values.sys && _values.sys.themeContentBg) || DEFAULTS.sys.themeContentBg;
+    });
+    addSubRow(listEl, 'color', 'themeContentText', 'Text Color', null, function () {
+      return (_values.sys && _values.sys.themeContentText) || DEFAULTS.sys.themeContentText;
+    });
+    addSubRow(listEl, 'color', 'focusColor', 'Focus Color', null, function () {
+      return (_values.sys && _values.sys.focusColor) || _values.visual.focusColor || '#0066cc';
+    });
+
+    thSep('sep_theme_nav', 'Navigation');
+    addSubRow(listEl, 'color', 'themeNavBg', 'Background Color', null, function () {
+      return (_values.sys && _values.sys.themeNavBg) || DEFAULTS.sys.themeNavBg;
+    });
+    addSubRow(listEl, 'color', 'themeNavText', 'Text Color', null, function () {
+      return (_values.sys && _values.sys.themeNavText) || DEFAULTS.sys.themeNavText;
     });
   }
 
@@ -3691,9 +4098,22 @@ var Settings = (function () {
       return;
     }
     _values[_vg][item.part] = next;
-    Store.setState(_mapToStore(_openGroup, item.part, next));
+    Store.setState(_mapToStore(_vg, item.part, next));
     save();
     if (_sub.kind === 'bools') applyInfoCard();
+    if (_sub.kind === 'learning' && item.part === 'learningInput') {
+      if (next !== 'mic' && typeof LearningMode !== 'undefined' && LearningMode.stopMic) {
+        try { LearningMode.stopMic(); } catch (e) {}
+      }
+      var listLm = document.getElementById('subsettings-list');
+      if (listLm) {
+        while (listLm.firstChild) listLm.removeChild(listLm.firstChild);
+        buildLearningPage(listLm);
+        _sub.focusIdx = 1;
+        paintSubFocus();
+      }
+      return;
+    }
     var ref = _sub.ui.boolRows && _sub.ui.boolRows[item.part];
     if (ref && ref.valEl) ref.valEl.textContent = L10n.t('opt_' + choices[idx][0], choices[idx][1]);
   }
@@ -3706,7 +4126,7 @@ var Settings = (function () {
     if (!_sub || (_sub.kind !== 'bools' && _sub.kind !== 'piano' && _sub.kind !== 'general' &&
                  _sub.kind !== 'graphics' && _sub.kind !== 'loadingBar' && _sub.kind !== 'dialog' &&
                  _sub.kind !== 'developer' && _sub.kind !== 'sfsettings' &&
-                 _sub.kind !== 'languageSettings')) return;
+                 _sub.kind !== 'languageSettings' && _sub.kind !== 'learning')) return;
     if (_sub.kind === 'sfsettings') {
       // Soundfont Settings row â€” lives under the MIDI group, not Visual.
       var next = !_values.midi[key];
@@ -3757,8 +4177,25 @@ var Settings = (function () {
     var _wg = (_openGroup && _values[_openGroup]) ? _openGroup : 'visual';
     var next = !_values[_wg][key];
     _values[_wg][key] = next;
-    Store.setState(_mapToStore(_openGroup, key, next));
+    Store.setState(_mapToStore(_wg, key, next));
     save();
+    if (_sub.kind === 'learning' && (key === 'learningMode' || key === 'lmHudBorder' || key === 'lmMicBorder' || key === 'lmPromptBorder')) {
+      if (key === 'learningMode' && !next && typeof LearningMode !== 'undefined' && LearningMode.stopMic) {
+        try { LearningMode.stopMic(); } catch (e) {}
+      }
+      var listLm2 = document.getElementById('subsettings-list');
+      if (listLm2) {
+        while (listLm2.firstChild) listLm2.removeChild(listLm2.firstChild);
+        buildLearningPage(listLm2);
+        var fIdx = 0;
+        for (var li2 = 0; li2 < _sub.items.length; li2++) {
+          if (_sub.items[li2].part === key) { fIdx = li2; break; }
+        }
+        _sub.focusIdx = fIdx;
+        paintSubFocus();
+      }
+      return;
+    }
     if (_sub.kind === 'bools') {
       applyInfoCard();
       if (key === 'infoCard') {
@@ -3902,7 +4339,7 @@ var Settings = (function () {
       }
       var itE = _sub.items[_sub.focusIdx];
       if (drillSubRow(itE)) return true;
-      if (itE && itE.type === 'bool') return true; // swallowed on purpose
+      if (itE && itE.type === 'bool' && _sub.kind !== 'learning') return true; // swallowed on purpose
       activateFocusedSub();
       return true;
     }
@@ -5060,11 +5497,40 @@ var Settings = (function () {
       if (key === 'barColor')      return { barColor: val };
       if (key === 'pianoColorHex') return { pianoColorHex: val };
       if (key === 'pianoSize')     return { pianoSize: val };
-    if (key === 'sheetMusic')    return { sheetMusic: !!val };
-    if (key === 'sheetViewMode') return { sheetViewMode: val };
-    if (key === 'sheetTheme')    return { sheetTheme: val };
-    if (key === 'sheetHeight')   return { sheetHeight: val };
+    if (key === 'sheetMusic')         return { sheetMusic: !!val };
+    if (key === 'sheetViewMode')      return { sheetViewMode: val };
+    if (key === 'sheetBgColor')       return { sheetBgColor: val };
+    if (key === 'sheetPlayheadColor') return { sheetPlayheadColor: val };
+    if (key === 'sheetBorderColor')   return { sheetBorderColor: val };
+    if (key === 'sheetNoteColor')     return { sheetNoteColor: val };
+    if (key === 'sheetHeight')        return { sheetHeight: val };
     if (key === 'sheetTrail')    return { sheetTrail: val };
+    if (key === 'learningMode')      return { learningMode: !!val };
+    if (key === 'learningInput')     return { learningInput: val };
+    if (key === 'learningPractice')  return { learningPractice: val };
+    if (key === 'learningHand')      return { learningHand: val };
+    if (key === 'learningOctave')    return { learningOctave: val };
+    if (key === 'learningMicGate')   return { learningMicGate: val };
+    if (key === 'learningAutoOther') return { learningAutoOther: !!val };
+    if (key === 'learningLabels')    return { learningLabels: !!val };
+    if (key === 'lmHudFloating')     return { lmHudFloating: !!val };
+    if (key === 'lmHudPos')          return { lmHudPos: val };
+    if (key === 'lmHudBorder')       return { lmHudBorder: !!val };
+    if (key === 'lmHudTextColor')      return { lmHudTextColor: val };
+    if (key === 'lmHudBgColor')        return { lmHudBgColor: val };
+    if (key === 'lmHudBorderColor')    return { lmHudBorderColor: val };
+    if (key === 'lmMicFloating')     return { lmMicFloating: !!val };
+    if (key === 'lmMicPos')          return { lmMicPos: val };
+    if (key === 'lmMicBorder')       return { lmMicBorder: !!val };
+    if (key === 'lmMicTextColor')      return { lmMicTextColor: val };
+    if (key === 'lmMicBgColor')        return { lmMicBgColor: val };
+    if (key === 'lmMicBorderColor')    return { lmMicBorderColor: val };
+    if (key === 'lmPromptFloating')  return { lmPromptFloating: !!val };
+    if (key === 'lmPromptBorder')    return { lmPromptBorder: !!val };
+    if (key === 'lmPromptTextColor')   return { lmPromptTextColor: val };
+    if (key === 'lmPromptBgColor')     return { lmPromptBgColor: val };
+    if (key === 'lmPromptBorderColor') return { lmPromptBorderColor: val };
+    if (key === 'lmHeardKeyColor')     return { lmHeardKeyColor: val };
       if (key === 'view3d')        return { view3d: val };
       if (key === 'view3dFallOpacity') return { view3dFallOpacity: val };
       if (key === 'view3dKeyGlow') return { view3dKeyGlow: val };

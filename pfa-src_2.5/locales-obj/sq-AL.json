@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Faqe"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Mënyra e mësimit"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Burimi i hyrjes"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Mënyra e praktikës"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Dora"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Përputhja e oktavës"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Pragu i zhurmës"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Luaj dorën tjetër automatikisht"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Shfaq etiketat e tasteve"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofoni"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Tastiera"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Prit"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Rrjedhë"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Çdo oktavë"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Oktavë e saktë"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Nuk mund të ngarkohen skedarë MIDI me mbi 500,000 nota ndërsa mënyra e mësimit është aktive."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Ngjyra e kufirit"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Karta e pikëve"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Stema e mikrofonit"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Njoftimi i luajtjes"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Ngjyra e notës së dëgjuar"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Ngjyra e vijës së luajtjes"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Ngjyra e notave"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Koka"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Përmbajtja"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigimi"
   }
 ]

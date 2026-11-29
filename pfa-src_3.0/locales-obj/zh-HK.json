@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "分頁"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "學習模式"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "輸入來源"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "練習模式"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "手部"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "八度配對"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "雜訊門檻"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "自動演奏另一隻手"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "顯示按鍵標籤"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "麥克風"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "鍵盤"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "等待音符"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "流暢"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "任意八度"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "精確八度"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "開啟學習模式時無法載入超過 500,000 個音符的 MIDI 檔案。"
+  },
+  {
+    "$i": "border_color",
+    "$v": "邊框顏色"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "分數卡片"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "麥克風標籤"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "彈奏提示"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "識別音符顏色"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "播放線顏色"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "音符顏色"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "標題列"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "內容區"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "導覽列"
   }
 ]

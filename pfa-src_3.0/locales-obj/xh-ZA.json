@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Amaphepha"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Imowudi yokufunda"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Umthombo wokufaka"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Imowudi yoqheliso"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Isandla"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Ukuhambelana kwe-okhtheyivu"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Isihluzi sengxolo"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Dlala esinye isandla ngokuzenzekelayo"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Bonisa iileyibheli zamaqhosha"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Imakrofoni"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Ikhiphedi"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Linda"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Ukuhamba"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Nayiphi na i-okhtheyivu"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "I-okhtheyivu echanekileyo"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Ayikwazi ukulayisha iifayile ze-MIDI ezingaphezu kwamanqaku angama-500,000 xa iMowudi yokufunda ivuliwe."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Umbala womda"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Ikhadi lamanqaku"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Ibheji yemakrofoni"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Isikhokelo sokudlala"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Umbala wenqaku eliviweyo"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Umbala womgca wokudlala"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Umbala wamanqaku"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Isihloko"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Umxholo"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Ukukhangela"
   }
 ]

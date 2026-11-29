@@ -1890,5 +1890,105 @@
   {
     "$i": "opt_pages",
     "$v": "Mga Pahina"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Mode ng Pag-aaral"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Pinagmulan ng Input"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Mode ng Pagsasanay"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Kamay"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Tugma ng Oktaba"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Noise Gate"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Auto-Play Kabilang Kamay"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Ipakita ang Label ng Susi"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikropono"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Keypad"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Maghintay"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Tuloy-tuloy"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Anumang Oktaba"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Eksaktong Oktaba"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Hindi ma-load ang mga MIDI file na higit sa 500,000 nota habang naka-on ang Mode ng Pag-aaral."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Kulay ng Hangganan"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Card ng Iskor"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Badge ng Mic"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Prompt ng Pagtugtog"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Kulay ng Narinig na Nota"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Kulay ng Playhead"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Kulay ng Nota"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Header"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Nilalaman"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Nabigasyon"
   }
 ]

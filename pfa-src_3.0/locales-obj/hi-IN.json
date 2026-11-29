@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "पृष्ठ"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "लर्निंग मोड"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "इनपुट स्रोत"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "अभ्यास मोड"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "हाथ"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "ऑक्टेव मिलान"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "नॉइज़ गेट"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "दूसरा हाथ ऑटो-प्ले"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "कुंजी लेबल दिखाएं"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "माइक्रोफ़ोन"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "कीपैड"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "प्रतीक्षा"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "प्रवाह"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "कोई भी ऑक्टेव"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "सटीक ऑक्टेव"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "लर्निंग मोड चालू होने पर 500,000 से अधिक नोट्स वाली MIDI फ़ाइलें लोड नहीं की जा सकतीं।"
+  },
+  {
+    "$i": "border_color",
+    "$v": "बॉर्डर रंग"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "स्कोर कार्ड"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "माइक बैज"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "प्ले प्रॉम्प्ट"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "सुने गए नोट का रंग"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "प्लेहेड रंग"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "नोट रंग"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "हेडर"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "सामग्री"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "नेविगेशन"
   }
 ]

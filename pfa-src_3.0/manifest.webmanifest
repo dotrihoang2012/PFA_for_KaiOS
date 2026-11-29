@@ -39,6 +39,9 @@
         "access": "readwrite"
       },
       "audio-channel-content": {},
+      "audio-capture": {
+        "description": "Listen to piano notes in Learning Mode"
+      },
       "volumemanager": {},
       "desktop-notification": {},
       "systemXHR": {}

@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Halaman"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Mod Pembelajaran"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Sumber Input"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Mod Latihan"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Tangan"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Padanan Oktaf"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Penapis Bunyi"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Main Tangan Lain Automatik"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Papar Label Kekunci"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Pad Kekunci"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Tunggu"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Aliran"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Mana-mana Oktaf"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Oktaf Tepat"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Tidak dapat memuatkan fail MIDI melebihi 500,000 nota semasa Mod Pembelajaran diaktifkan."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Warna Sempadan"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Kad Skor"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Lencana Mikrofon"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Gesaan Main"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Warna Nota Didengar"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Warna Garisan Main"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Warna Nota"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Pengepala"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Kandungan"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navigasi"
   }
 ]

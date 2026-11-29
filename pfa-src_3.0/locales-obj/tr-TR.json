@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Sayfalar"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Öğrenme Modu"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Giriş Kaynağı"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Pratik Modu"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "El"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Oktav Eşleştirme"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Gürültü Kapısı"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Diğer Eli Otomatik Çal"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Tuş Etiketlerini Göster"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Mikrofon"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Tuş Takımı"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Bekle"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Akış"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Herhangi Bir Oktav"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Tam Oktav"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "Öğrenme Modu açıkken 500.000 notadan fazla içeren MIDI dosyaları yüklenemez."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Kenarlık Rengi"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Skor Kartı"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Mikrofon Rozeti"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Çalma İpucu"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Duyulan Nota Rengi"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Oynatma Çizgisi Rengi"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Nota Rengi"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Başlık"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "İçerik"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Gezinme"
   }
 ]

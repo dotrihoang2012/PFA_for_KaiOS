@@ -1886,5 +1886,105 @@
   {
     "$i": "opt_pages",
     "$v": "Páginas"
+  },
+  {
+    "$i": "learning_mode",
+    "$v": "Modo de aprendizaje"
+  },
+  {
+    "$i": "learning_input",
+    "$v": "Fuente de entrada"
+  },
+  {
+    "$i": "learning_practice",
+    "$v": "Modo de práctica"
+  },
+  {
+    "$i": "learning_hand",
+    "$v": "Mano"
+  },
+  {
+    "$i": "learning_octave",
+    "$v": "Coincidencia de octava"
+  },
+  {
+    "$i": "learning_mic_gate",
+    "$v": "Puerta de ruido"
+  },
+  {
+    "$i": "learning_auto_other",
+    "$v": "Reproducir otra mano"
+  },
+  {
+    "$i": "learning_labels",
+    "$v": "Mostrar etiquetas"
+  },
+  {
+    "$i": "opt_mic",
+    "$v": "Micrófono"
+  },
+  {
+    "$i": "opt_keypad",
+    "$v": "Teclado"
+  },
+  {
+    "$i": "opt_wait",
+    "$v": "Esperar"
+  },
+  {
+    "$i": "opt_flow",
+    "$v": "Continuo"
+  },
+  {
+    "$i": "opt_any",
+    "$v": "Cualquier octava"
+  },
+  {
+    "$i": "opt_exact",
+    "$v": "Octava exacta"
+  },
+  {
+    "$i": "err_learning_too_many_notes",
+    "$v": "No se pueden cargar archivos MIDI de más de 500,000 notas en el modo de aprendizaje."
+  },
+  {
+    "$i": "border_color",
+    "$v": "Color del borde"
+  },
+  {
+    "$i": "sep_score_card",
+    "$v": "Tarjeta de puntuación"
+  },
+  {
+    "$i": "sep_mic_badge",
+    "$v": "Indicador de micrófono"
+  },
+  {
+    "$i": "sep_play_prompt",
+    "$v": "Aviso de nota"
+  },
+  {
+    "$i": "heard_note_color",
+    "$v": "Color de nota escuchada"
+  },
+  {
+    "$i": "sheet_playhead_color",
+    "$v": "Color de línea de reproducción"
+  },
+  {
+    "$i": "sheet_note_color",
+    "$v": "Color de notas"
+  },
+  {
+    "$i": "sep_theme_header",
+    "$v": "Encabezado"
+  },
+  {
+    "$i": "sep_theme_content",
+    "$v": "Contenido"
+  },
+  {
+    "$i": "sep_theme_nav",
+    "$v": "Navegación"
   }
 ]
