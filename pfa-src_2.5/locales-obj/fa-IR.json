@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "ناوبری"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "عمودی ۱"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "افقی ۱"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "افقی ۲"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "عمودی ۲"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "جداکننده"
   }
 ]

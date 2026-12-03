@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigáció"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Álló 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Fekvő 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Fekvő 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Álló 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Elválasztó"
   }
 ]

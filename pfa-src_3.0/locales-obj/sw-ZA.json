@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Urambazaji"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Wima 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Mlalo 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Mlalo 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Wima 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Kitenganishi"
   }
 ]

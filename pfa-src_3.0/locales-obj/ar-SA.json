@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "التنقل"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "عمودي 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "أفقي 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "أفقي 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "عمودي 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "فاصل"
   }
 ]

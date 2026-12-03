@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigointi"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Pysty 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Vaaka 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Vaaka 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Pysty 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Erotin"
   }
 ]

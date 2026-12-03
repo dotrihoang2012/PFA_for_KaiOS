@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Naviqasiya"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Portret 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Landşaft 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Landşaft 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Portret 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Ayırıcı"
   }
 ]

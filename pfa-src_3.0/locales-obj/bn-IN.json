@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "নেভিগেশন"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "পোর্ট্রেট 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "ল্যান্ডস্কেপ 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "ল্যান্ডস্কেপ 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "পোর্ট্রেট 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "বিভাজক"
   }
 ]

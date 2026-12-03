@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "แถบนำทาง"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "แนวตั้ง 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "แนวนอน 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "แนวนอน 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "แนวตั้ง 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "ตัวคั่น"
   }
 ]

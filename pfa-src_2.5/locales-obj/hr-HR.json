@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigacija"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Okomito 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Vodoravno 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Vodoravno 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Okomito 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Razdjelnik"
   }
 ]

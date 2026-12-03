@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navegação"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Retrato 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Paisagem 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Paisagem 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Retrato 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Separador"
   }
 ]

@@ -1982,5 +1982,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigation"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Portrait 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Landscape 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Landscape 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Portrait 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Separator"
   }
 ]

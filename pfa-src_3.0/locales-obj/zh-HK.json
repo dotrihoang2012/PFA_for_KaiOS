@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "導覽列"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "直向 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "橫向 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "橫向 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "直向 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "分隔欄"
   }
 ]

@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Πλοήγηση"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Κατακόρυφα 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Οριζόντια 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Οριζόντια 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Κατακόρυφα 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Διαχωριστικό"
   }
 ]

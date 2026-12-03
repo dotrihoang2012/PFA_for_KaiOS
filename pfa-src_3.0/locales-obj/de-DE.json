@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigation"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Hochformat 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Querformat 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Querformat 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Hochformat 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Trennlinie"
   }
 ]

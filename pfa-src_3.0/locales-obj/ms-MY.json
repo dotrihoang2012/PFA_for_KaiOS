@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigasi"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Potret 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Landskap 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Landskap 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Potret 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Pemisah"
   }
 ]

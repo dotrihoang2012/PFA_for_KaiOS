@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigacija"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Pokončno 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Ležeče 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Ležeče 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Pokončno 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Ločilnik"
   }
 ]

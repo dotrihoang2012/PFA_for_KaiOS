@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "ნავიგაცია"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "პორტრეტი 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "ლანდშაფტი 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "ლანდშაფტი 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "პორტრეტი 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "გამყოფი"
   }
 ]

@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Leiðsögn"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Lóðrétt 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Lárétt 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Lárétt 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Lóðrétt 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Skilrúm"
   }
 ]

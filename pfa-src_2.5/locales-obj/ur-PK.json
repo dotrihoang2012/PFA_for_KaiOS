@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "نیویگیشن"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "پورٹریٹ 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "لینڈ اسکیپ 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "لینڈ اسکیپ 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "پورٹریٹ 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "تقسیم کار"
   }
 ]

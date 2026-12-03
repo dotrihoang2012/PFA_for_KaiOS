@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigatie"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Staand 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Liggend 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Liggend 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Staand 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Scheidingslijn"
   }
 ]

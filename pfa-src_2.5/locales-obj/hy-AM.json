@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Նավիգացիա"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Ուղղահայաց 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Հորիզոնական 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Հորիզոնական 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Ուղղահայաց 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Բաժանիչ"
   }
 ]

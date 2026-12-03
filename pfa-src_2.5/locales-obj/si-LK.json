@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "සැරිසැරීම"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "සිරස් 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "තිරස් 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "තිරස් 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "සිරස් 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "වෙන්කරනය"
   }
 ]

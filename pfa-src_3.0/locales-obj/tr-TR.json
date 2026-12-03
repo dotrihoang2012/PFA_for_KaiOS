@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Gezinme"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Dikey 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Yatay 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Yatay 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Dikey 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Ayırıcı"
   }
 ]

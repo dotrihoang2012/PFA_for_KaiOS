@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "ការរុករក"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "បញ្ឈរ 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "ផ្ដេក 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "ផ្ដេក 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "បញ្ឈរ 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "បន្ទាត់បំបែក"
   }
 ]

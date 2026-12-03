@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Ukuzulazula"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Ukuma 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Ukulala 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Ukulala 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Ukuma 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Isihlukanisi"
   }
 ]

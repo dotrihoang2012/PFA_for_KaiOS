@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "ניווט"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "לאורך 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "לרוחב 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "לרוחב 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "לאורך 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "מפריד"
   }
 ]

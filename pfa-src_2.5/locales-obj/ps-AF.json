@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "تګ راتګ"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "عمودي ۱"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "افقي ۱"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "افقي ۲"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "عمودي ۲"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "جلا کوونکی"
   }
 ]

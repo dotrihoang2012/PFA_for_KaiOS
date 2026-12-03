@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigering"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Stående 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Liggande 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Liggande 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Stående 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Avgränsare"
   }
 ]

@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Navigacija"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Stačias 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Gulsčias 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Gulsčias 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Stačias 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Skirtukas"
   }
 ]

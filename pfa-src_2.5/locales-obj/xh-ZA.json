@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Ukukhangela"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Umfanekiso 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Imbonakalo 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Imbonakalo 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Umfanekiso 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Isahluli"
   }
 ]

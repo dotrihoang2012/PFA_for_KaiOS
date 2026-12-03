@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "வழிசெலுத்தல்"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "செங்குத்து 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "கிடைமட்டம் 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "கிடைமட்டம் 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "செங்குத்து 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "பிரிப்பான்"
   }
 ]

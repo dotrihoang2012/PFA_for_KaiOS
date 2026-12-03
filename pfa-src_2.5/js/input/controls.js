@@ -21,7 +21,61 @@
   var _devOkCount = 0;
   var _devOkTmr = null;
 
+  // ── Orientation-aware D-pad navigation remapping (matches Geo/dist-kaios) ──
+  var _orientMode = 'portrait-primary';
+  var _arrowCodeMap = { 37: 37, 38: 38, 39: 39, 40: 40 };
+  var _arrowNameMap = {
+    ArrowLeft: 'ArrowLeft', ArrowUp: 'ArrowUp',
+    ArrowRight: 'ArrowRight', ArrowDown: 'ArrowDown'
+  };
+
+  function _setOrientMode(mode) {
+    var m = String(mode || 'portrait-primary');
+    _orientMode = m;
+    if (m.indexOf('landscape-secondary') === 0) {
+      _arrowCodeMap = { 37: 38, 39: 40, 40: 37, 38: 39 };
+      _arrowNameMap = { ArrowLeft: 'ArrowUp', ArrowRight: 'ArrowDown', ArrowDown: 'ArrowLeft', ArrowUp: 'ArrowRight' };
+    } else if (m.indexOf('landscape') === 0) {
+      /* landscape-primary */
+      _arrowCodeMap = { 39: 38, 37: 40, 38: 37, 40: 39 };
+      _arrowNameMap = { ArrowRight: 'ArrowUp', ArrowLeft: 'ArrowDown', ArrowUp: 'ArrowLeft', ArrowDown: 'ArrowRight' };
+    } else if (m.indexOf('portrait-secondary') === 0) {
+      _arrowCodeMap = { 40: 38, 38: 40, 39: 37, 37: 39 };
+      _arrowNameMap = { ArrowDown: 'ArrowUp', ArrowUp: 'ArrowDown', ArrowRight: 'ArrowLeft', ArrowLeft: 'ArrowRight' };
+    } else {
+      /* portrait-primary (default) */
+      _arrowCodeMap = { 37: 37, 38: 38, 39: 39, 40: 40 };
+      _arrowNameMap = { ArrowLeft: 'ArrowLeft', ArrowUp: 'ArrowUp', ArrowRight: 'ArrowRight', ArrowDown: 'ArrowDown' };
+    }
+  }
+
+  function _syncOrientFromScreen() {
+    try {
+      if (typeof screen !== 'undefined' && screen && screen.orientation && screen.orientation.type) {
+        _setOrientMode(screen.orientation.type);
+      }
+    } catch (e) {}
+  }
+
+  function _remapNavKey(key) {
+    if (typeof key === 'number' && key >= 37 && key <= 40 && _arrowCodeMap[key]) {
+      return _arrowCodeMap[key];
+    }
+    if (typeof key === 'string' && _arrowNameMap[key]) {
+      return _arrowNameMap[key];
+    }
+    return key;
+  }
+
   function init() {
+    _syncOrientFromScreen();
+    try {
+      if (typeof screen !== 'undefined' && screen && screen.orientation && screen.orientation.addEventListener) {
+        screen.orientation.addEventListener('change', _syncOrientFromScreen, false);
+      }
+    } catch (e1) {}
+    window.addEventListener('orientationchange', _syncOrientFromScreen, false);
+    window.addEventListener('resize', _syncOrientFromScreen, false);
     window.addEventListener('keydown', onKeyDown, false);
     // Some KaiOS builds only surface the Star/Hash digits via the keypress
     // event (keydown gives keyCode 0 / empty e.key). Route those here too.
@@ -44,6 +98,7 @@
 
     var key = e.keyCode || e.key;
     if (key === undefined || key === null || key === '') return;
+    key = _remapNavKey(key);
 
     var st = Store.getState();
     var menuOpen = st.menu && st.menu.open;
@@ -1029,10 +1084,15 @@ if (Settings.isSfDoneOpen && Settings.isSfDoneOpen()) {
       else if (type.indexOf('portrait-secondary') === 0) idx = 3;
       var next = ROT_CYCLE[(idx + 1) % ROT_CYCLE.length];
       var r = screen.orientation.lock(next);
-      if (r && r.catch) r.catch(function () { try { showToast('Rotation not supported'); } catch (e2) {} });
-      // Refresh the label after a tick — the orientation.type changes
+      if (r && r.then) {
+        r.then(function () { _setOrientMode(next); _syncOrientFromScreen(); },
+               function () { try { showToast('Rotation not supported'); } catch (e2) {} });
+      } else {
+        _setOrientMode(next);
+      }
+      // Refresh the label & nav map after a tick — the orientation.type changes
       // once the lock is actually applied.
-      setTimeout(refreshMenuLabels, 250);
+      setTimeout(function () { _syncOrientFromScreen(); refreshMenuLabels(); }, 250);
     } catch (e) {
       showToast('Rotation not supported');
     }
@@ -1948,10 +2008,19 @@ if (Settings.isSfDoneOpen && Settings.isSfDoneOpen()) {
     if (st.autoFullscreen && !fsOn) {
       try { toggleFullscreen(); } catch (e) { console.error('[Ctrl] auto-fullscreen failed', e); }
     }
-    if (st.autoRotate) {
+    var ar = st.autoRotate;
+    if (ar === true) ar = 'landscape-primary';
+    if (ar && ar !== 'off') {
       try {
-        var t = (screen.orientation && screen.orientation.type) || '';
-        if (t.indexOf('landscape') === -1) rotateScreen();
+        if ('orientation' in screen && screen.orientation && screen.orientation.lock) {
+          var r = screen.orientation.lock(ar);
+          if (r && r.then) {
+            r.then(function () { _setOrientMode(ar); _syncOrientFromScreen(); }, function () {});
+          } else {
+            _setOrientMode(ar);
+          }
+          setTimeout(function () { _syncOrientFromScreen(); refreshMenuLabels(); }, 250);
+        }
       } catch (e) { console.error('[Ctrl] auto-rotate failed', e); }
     }
   };

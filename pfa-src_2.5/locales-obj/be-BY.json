@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Навігацыя"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Партрэт 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Альбом 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Альбом 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Партрэт 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Раздзяляльнік"
   }
 ]

@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Nawigacja"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Pionowo 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Poziomo 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Poziomo 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Pionowo 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Separator"
   }
 ]

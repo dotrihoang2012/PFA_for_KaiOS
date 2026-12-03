@@ -154,7 +154,7 @@ var Store = (function () {
 
     // System settings (auto fullscreen / rotate on launch)
     autoFullscreen: false,
-    autoRotate:     false,
+    autoRotate:     'off',
     focusColor:     '#0066cc',
 
     // Start Delay countdown (HUD time shows -0:05 → 0:00 while active)

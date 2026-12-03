@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Навигация"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Тік 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Көлденең 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Көлденең 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Тік 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Бөлгіш"
   }
 ]

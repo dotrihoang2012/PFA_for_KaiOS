@@ -66,6 +66,8 @@ var Settings = (function () {
       themeContentText: 'text_color',
       themeNavBg: 'background_color',
       themeNavText: 'text_color',
+      themeSepBg: 'background_color',
+      themeSepText: 'text_color',
       learningMode: 'learning_mode',
       learningInput: 'learning_input',
       learningPractice: 'learning_practice',
@@ -263,7 +265,7 @@ var Settings = (function () {
     },
     sys: {
       autoFullscreen: false,   // enter fullscreen automatically on launch
-      autoRotate:     false,   // rotate to landscape automatically on launch
+      autoRotate:     'off',   // 'portrait-primary' | 'landscape-primary' | 'landscape-secondary' | 'portrait-secondary' | 'off'
       focusColor:       '#0066cc', // focus highlight RGBA color
       themeHeaderBg:    '#cccccc', // header background RGBA color
       themeHeaderText:  '#323232', // header text RGBA color
@@ -271,6 +273,8 @@ var Settings = (function () {
       themeContentText: '#323232', // content text RGBA color
       themeNavBg:       '#cccccc', // softkey/navigation background RGBA color
       themeNavText:     '#323232', // softkey/navigation text RGBA color
+      themeSepBg:       '#e6e6e6', // separator background RGBA color
+      themeSepText:     '#6a6a6a', // separator text RGBA color
       autoLang:       true,    // follow the system language (true) or a fixed one
       language:       '',      // chosen locale code (used only when autoLang is false)
     }
@@ -390,7 +394,14 @@ var Settings = (function () {
       { key: 'importSettings', l10nKey: 'import_settings',   label: 'Import Settings', type: 'action' },
       { key: 'exportSettings', l10nKey: 'export_settings',   label: 'Export Settings', type: 'action' },
       { key: 'autoFullscreen', l10nKey: 'auto_fullscreen',   label: 'Auto Full Screen',    type: 'bool' },
-      { key: 'autoRotate',     l10nKey: 'auto_rotate',       label: 'Auto Rotate Screen',  type: 'bool' },
+      { key: 'autoRotate',     l10nKey: 'auto_rotate',       label: 'Auto Rotate Screen',  type: 'enum',
+        choices: [
+          ['portrait-primary',    'Portrait 1'],
+          ['landscape-primary',   'Landscape 1'],
+          ['landscape-secondary', 'Landscape 2'],
+          ['portrait-secondary',  'Portrait 2'],
+          ['off',                 'Off']
+        ] },
       { key: 'resetAll',       l10nKey: 'reset_all_settings', label: 'Reset All Settings',  type: 'action' },
       { key: 'about',          l10nKey: 'about_this_app',    label: 'About This App',      type: 'action' },
       { key: 'developer',      l10nKey: 'developer',         label: 'Developer',           type: 'sub', subkind: 'developer',
@@ -578,6 +589,16 @@ var Settings = (function () {
         console.warn('[Settings] corrupt persist; using defaults', e);
       }
     }
+    // Migrate legacy boolean autoRotate (true -> 'landscape-primary', false -> 'off')
+    if (_values.sys) {
+      if (_values.sys.autoRotate === true) _values.sys.autoRotate = 'landscape-primary';
+      else if (!_values.sys.autoRotate ||
+        (_values.sys.autoRotate !== 'portrait-primary' && _values.sys.autoRotate !== 'landscape-primary' &&
+         _values.sys.autoRotate !== 'landscape-secondary' && _values.sys.autoRotate !== 'portrait-secondary' &&
+         _values.sys.autoRotate !== 'off')) {
+        _values.sys.autoRotate = 'off';
+      }
+    }
     // Push current values into Store + DOM. Order matters: theme must set
     // first so subsequent visual changes read the right tokens.
     Store.setState({
@@ -683,7 +704,7 @@ var Settings = (function () {
       verboseLoadLog: _values.dev.verboseInit || _values.dev.verboseLoadLog || false,
       disIntegGuard: _values.dev.disIntegGuard,
       autoFullscreen: _values.sys.autoFullscreen,
-      autoRotate:     _values.sys.autoRotate,
+      autoRotate:     (_values.sys.autoRotate === true ? 'landscape-primary' : (_values.sys.autoRotate || 'off')),
       autoLang:       _values.sys.autoLang !== false,
       language:       _values.sys.language || '',
       focusColor:     _values.sys.focusColor || '#0066cc',
@@ -919,6 +940,8 @@ var Settings = (function () {
     if (key === 'themeContentText') return DEFAULTS.sys.themeContentText;
     if (key === 'themeNavBg')       return DEFAULTS.sys.themeNavBg;
     if (key === 'themeNavText')     return DEFAULTS.sys.themeNavText;
+    if (key === 'themeSepBg')       return DEFAULTS.sys.themeSepBg;
+    if (key === 'themeSepText')     return DEFAULTS.sys.themeSepText;
     if (key === 'sheetBgColor')       return DEFAULTS.visual.sheetBgColor;
     if (key === 'sheetPlayheadColor') return DEFAULTS.visual.sheetPlayheadColor;
     if (key === 'sheetBorderColor')   return DEFAULTS.visual.sheetBorderColor;
@@ -1305,7 +1328,9 @@ var Settings = (function () {
       themeContentBg:      'background_color',
       themeContentText:    'text_color',
       themeNavBg:          'background_color',
-      themeNavText:        'text_color'
+      themeNavText:        'text_color',
+      themeSepBg:          'background_color',
+      themeSepText:        'text_color'
     };
     var fallbacks = {
       kbRange:          'Keyboard Range',
@@ -1340,7 +1365,9 @@ var Settings = (function () {
       themeContentBg:      'Background Color',
       themeContentText:    'Text Color',
       themeNavBg:          'Background Color',
-      themeNavText:        'Text Color'
+      themeNavText:        'Text Color',
+      themeSepBg:          'Background Color',
+      themeSepText:        'Text Color'
     };
     var l10nKey = map[key] || key;
     return L10n.t(l10nKey, fallbacks[key] || key);
@@ -1780,6 +1807,8 @@ var Settings = (function () {
     var cText = sys.themeContentText || vis.themeContentText || '#323232';
     var nBg   = sys.themeNavBg || vis.themeNavBg || '#cccccc';
     var nText = sys.themeNavText || vis.themeNavText || '#323232';
+    var sBg   = sys.themeSepBg || vis.themeSepBg || '#e6e6e6';
+    var sText = sys.themeSepText || vis.themeSepText || '#6a6a6a';
     try {
       var root = document.documentElement.style;
       root.setProperty('--color-focus', focus);
@@ -1799,6 +1828,8 @@ var Settings = (function () {
         '#settings-list, #subsettings-list, .kai-dialog .kai-dialog-container { background: ' + cBg + ' !important; }\n' +
         '.kai-om-item, .setting-row, .setting-row-slider { background: ' + cBg + '; color: ' + cText + '; }\n' +
         '.setting-row-label, .setting-row-value, .setting-row-slider-header, .setting-row-slider-tracker, .kai-dialog .kai-dialog-content p { color: ' + cText + '; }\n' +
+        '.kai-separator { background: ' + sBg + ' !important; }\n' +
+        '.kai-separator-text { color: ' + sText + ' !important; }\n' +
         '.kai-om-item.focused, .kai-om-item:focus, .setting-row.focused, .setting-row-slider.focused { background: ' + focus + ' !important; color: #ffffff !important; }\n' +
         '.setting-row.focused .setting-row-label, .setting-row.focused .setting-row-value, ' +
         '.setting-row-slider.focused .setting-row-slider-header, .setting-row-slider.focused .setting-row-slider-tracker { color: #ffffff !important; }\n' +
@@ -2265,7 +2296,7 @@ var Settings = (function () {
       if (kind === 'color') {
         var chip = document.createElement('span');
         chip.className = 'color-chip';
-        chip.style.background = _values.visual[key] || 'transparent';
+        chip.style.background = colorCurrentValue(key) || 'transparent';
         r.appendChild(chip);
       }
       valEl = document.createElement('span');
@@ -2699,32 +2730,24 @@ var Settings = (function () {
       listEl.appendChild(s);
     }
 
+    var noHex = function () { return ''; };
+
     thSep('sep_theme_header', 'Header');
-    addSubRow(listEl, 'color', 'themeHeaderBg', 'Background Color', null, function () {
-      return (_values.sys && _values.sys.themeHeaderBg) || DEFAULTS.sys.themeHeaderBg;
-    });
-    addSubRow(listEl, 'color', 'themeHeaderText', 'Text Color', null, function () {
-      return (_values.sys && _values.sys.themeHeaderText) || DEFAULTS.sys.themeHeaderText;
-    });
+    addSubRow(listEl, 'color', 'themeHeaderBg', 'Background Color', null, noHex);
+    addSubRow(listEl, 'color', 'themeHeaderText', 'Text Color', null, noHex);
 
     thSep('sep_theme_content', 'Content');
-    addSubRow(listEl, 'color', 'themeContentBg', 'Background Color', null, function () {
-      return (_values.sys && _values.sys.themeContentBg) || DEFAULTS.sys.themeContentBg;
-    });
-    addSubRow(listEl, 'color', 'themeContentText', 'Text Color', null, function () {
-      return (_values.sys && _values.sys.themeContentText) || DEFAULTS.sys.themeContentText;
-    });
-    addSubRow(listEl, 'color', 'focusColor', 'Focus Color', null, function () {
-      return (_values.sys && _values.sys.focusColor) || _values.visual.focusColor || '#0066cc';
-    });
+    addSubRow(listEl, 'color', 'themeContentBg', 'Background Color', null, noHex);
+    addSubRow(listEl, 'color', 'themeContentText', 'Text Color', null, noHex);
+    addSubRow(listEl, 'color', 'focusColor', 'Focus Color', null, noHex);
 
     thSep('sep_theme_nav', 'Navigation');
-    addSubRow(listEl, 'color', 'themeNavBg', 'Background Color', null, function () {
-      return (_values.sys && _values.sys.themeNavBg) || DEFAULTS.sys.themeNavBg;
-    });
-    addSubRow(listEl, 'color', 'themeNavText', 'Text Color', null, function () {
-      return (_values.sys && _values.sys.themeNavText) || DEFAULTS.sys.themeNavText;
-    });
+    addSubRow(listEl, 'color', 'themeNavBg', 'Background Color', null, noHex);
+    addSubRow(listEl, 'color', 'themeNavText', 'Text Color', null, noHex);
+
+    thSep('sep_theme_separator', 'Separator');
+    addSubRow(listEl, 'color', 'themeSepBg', 'Background Color', null, noHex);
+    addSubRow(listEl, 'color', 'themeSepText', 'Text Color', null, noHex);
   }
 
   // -- Language Settings --------------------------------------------------
@@ -5433,9 +5456,10 @@ var Settings = (function () {
 
     if (group === 'sys' && (key === 'autoFullscreen' || key === 'autoRotate')) {
       // Launch-only behaviour — tell the user it takes effect next launch.
+      var _onLaunch = (key === 'autoRotate') ? (next && next !== 'off') : !!next;
       if (typeof window.showToast === 'function') {
         setTimeout(function () {
-          try { showToast(next ? L10n.t('toast_applied_next_launch', 'Applied on next launch') : L10n.t('toast_off_next_launch', 'Off from next launch')); } catch (e) {}
+          try { showToast(_onLaunch ? L10n.t('toast_applied_next_launch', 'Applied on next launch') : L10n.t('toast_off_next_launch', 'Off from next launch')); } catch (e) {}
         }, 0);
       }
     }

@@ -1986,5 +1986,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "ການນຳທາງ"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "ແນວຕັ້ງ 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "ແນວນອນ 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "ແນວນອນ 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "ແນວຕັ້ງ 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "ຕົວແຍກ"
   }
 ]

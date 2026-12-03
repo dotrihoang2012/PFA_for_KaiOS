@@ -1978,5 +1978,25 @@
   {
     "$i": "sep_theme_nav",
     "$v": "Thanh điều hướng"
+  },
+  {
+    "$i": "opt_portrait-primary",
+    "$v": "Dọc 1"
+  },
+  {
+    "$i": "opt_landscape-primary",
+    "$v": "Ngang 1"
+  },
+  {
+    "$i": "opt_landscape-secondary",
+    "$v": "Ngang 2"
+  },
+  {
+    "$i": "opt_portrait-secondary",
+    "$v": "Dọc 2"
+  },
+  {
+    "$i": "sep_theme_separator",
+    "$v": "Thanh phân cách"
   }
 ]
