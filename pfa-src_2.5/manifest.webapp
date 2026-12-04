@@ -20,7 +20,7 @@
     "landscape-secondary",
     "landscape"
   ],
-  "version": "1.0.8",
+  "version": "1.0.9",
   "type": "privileged",
   "precompile": [
     "js/ads/kaiads.v5.min.js",
