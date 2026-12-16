@@ -227,6 +227,16 @@ var Notes = (function () {
     return Math.min(100, Math.max(0, Math.round(raw))) / 100;
   }
 
+  /**
+   * Non-linear trail response (0.1..8.0): stays calm at low values (0.1..0.8),
+   * accelerates sharply up to 10x at 8.0 MAX for ultra-long, snappy note bars.
+   */
+  function effectiveTrail(t) {
+    var v = (t != null && isFinite(t) && t > 0) ? t : 0.7;
+    var p = v / 8.0;
+    return v * (1 + 9.0 * Math.pow(p, 1.35));
+  }
+
   /** Fade amount → right-edge brightness (1 = flat; 0.12 = strongest fade). */
   function fadeShade(amount) {
     if (!(amount > 0)) return 1;
@@ -283,7 +293,7 @@ var Notes = (function () {
     function dv(k, c) { try { return (typeof window.demoVisualValue === 'function') ? window.demoVisualValue(k, c) : c; } catch (e) { return c; } }
     var trailSetting = (state.trail != null && isFinite(state.trail)) ? state.trail : 0.7;
     trailSetting = dv('trail', trailSetting);
-    var effectiveLK = VISUAL_LK / trailSetting; // trail=2 -> half lookahead -> 2x faster
+    var effectiveLK = VISUAL_LK / effectiveTrail(trailSetting);
     var FALL = fbH / effectiveLK;
     var kw = state.keyWidth || 16;
     kw = dv('keyWidth', kw);
@@ -366,8 +376,8 @@ var Notes = (function () {
       var nh = du * FALL; // note height (trail already in FALL)
       if (nh < 2) nh = 2;
       var ny = nyBottom - nh;
-      if (nyBottom < 0) continue;
-      if (ny > fbBot)   continue;
+      if (nyBottom < fbTop) continue;
+      if (ny > fbBot)       continue;
 
       var entry = { nx: nx, ny: ny, nw: pos.w, nh: nh, ch: a.channel,
                     black: Constants.isBlackKey(n % 12), lit: (ns >= ss && ns <= es) };
@@ -414,7 +424,11 @@ var Notes = (function () {
         var flatS = 'rgb(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ')';
         if (flatS !== lastFlat) { ctx.fillStyle = flatS; lastFlat = flatS; }
       }
-      ctx.fillRect(e.nx, e.ny, e.nw, e.nh);
+      // Clamp visible bar to [fbTop..fbBot] so ultra-long bars at high trail stay fast & sharp
+      var wy0 = e.ny < fbTop ? fbTop : e.ny;
+      var wy1 = e.ny + e.nh;
+      if (wy1 > fbBot) wy1 = fbBot;
+      if (wy1 > wy0) ctx.fillRect(e.nx, wy0, e.nw, wy1 - wy0);
     }
     // Draw black notes on top (narrower)
     lastCh = -1; lastGrad = null; lastFlat = null;
@@ -449,7 +463,10 @@ var Notes = (function () {
       }
       var fw = e.nw - 2, fx = e.nx + 1;
       if (fw < 1) fw = 1; // 128-key black notes are 2px wide — still draw 1px
-      ctx.fillRect(fx, e.ny, fw, e.nh);
+      var by0 = e.ny < fbTop ? fbTop : e.ny;
+      var by1 = e.ny + e.nh;
+      if (by1 > fbBot) by1 = fbBot;
+      if (by1 > by0) ctx.fillRect(fx, by0, fw, by1 - by0);
       if (useFade && !e.lit && arrived && e.ny < fallStop) {
         var lipW = Math.max(2, Math.floor(fw * 0.5));
         var lipX = fx + Math.floor((fw - lipW) / 2);
@@ -460,6 +477,7 @@ var Notes = (function () {
 
   return {
     draw: draw,
+    effectiveTrail: effectiveTrail,
     fallFade: fallFade,
     fadeShade: fadeShade,
     dynRange: dynRange,

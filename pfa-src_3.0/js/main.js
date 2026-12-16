@@ -1294,6 +1294,45 @@
   var _mediaUrl = null;
   var _mediaErrShown = false;
   var _mediaStopped = true; // true = next play restarts at 0 (fresh start)
+  var _mediaPendingSeek = null;
+  var _mediaSeekFn = null;
+
+  function _mediaClearSeekHook() {
+    if (_mediaEl && _mediaSeekFn) {
+      try {
+        _mediaEl.removeEventListener('loadedmetadata', _mediaSeekFn);
+        _mediaEl.removeEventListener('canplay', _mediaSeekFn);
+        _mediaEl.removeEventListener('playing', _mediaSeekFn);
+      } catch (e) {}
+    }
+    _mediaSeekFn = null;
+  }
+
+  function _mediaApplySeekTarget(el, targetSec) {
+    _mediaClearSeekHook();
+    if (!el || !isFinite(targetSec) || targetSec < 0) { _mediaPendingSeek = null; return; }
+    _mediaPendingSeek = targetSec;
+    function applyNow(ev) {
+      if (_mediaPendingSeek == null) { _mediaClearSeekHook(); return; }
+      var t = _mediaPendingSeek;
+      try {
+        var mx = el.duration;
+        if (isFinite(mx) && mx > 0 && t > mx) t = mx;
+        if (Math.abs((el.currentTime || 0) - t) > 0.25) el.currentTime = t;
+      } catch (e) {}
+      if (ev && ev.type === 'playing') {
+        _mediaPendingSeek = null;
+        _mediaClearSeekHook();
+      }
+    }
+    if (el.readyState >= 1) applyNow(null);
+    _mediaSeekFn = applyNow;
+    try {
+      el.addEventListener('loadedmetadata', applyNow);
+      el.addEventListener('canplay', applyNow);
+      el.addEventListener('playing', applyNow);
+    } catch (e) {}
+  }
   var _appMediaVolume = 1.0;
 
   function _applyMediaVolume() {
@@ -1389,11 +1428,20 @@
       } catch (e) { console.warn('[Media] play() threw:', e); }
     };
     // A FRESH start (from Stop) restarts the media at 0 and applies the
-    // delay. Resuming from Pause keeps the current position and plays
-    // immediately — no rewind, no re-applied delay.
+    // delay — UNLESS the user sought to a non-zero position before pressing
+    // Play, in which case honor the sought position instead of rewinding.
     var fresh = _mediaStopped;
     _mediaStopped = false;
-    if (fresh) {
+    var seqPos = 0;
+    try { if (typeof Sequencer !== 'undefined' && Sequencer.getTime) seqPos = Sequencer.getTime() || 0; } catch (eS) {}
+    var targetPos = (_mediaPendingSeek != null) ? _mediaPendingSeek : (fresh && seqPos > 0.05 ? seqPos : null);
+    if (targetPos != null && targetPos > 0.05) {
+      var adjPos = fresh ? Math.max(0, targetPos - delay) : targetPos;
+      _mediaApplySeekTarget(el, adjPos);
+      kick();
+    } else if (fresh) {
+      _mediaPendingSeek = null;
+      _mediaClearSeekHook();
       try { el.currentTime = 0; } catch (e) {}
       if (delay > 0) {
         _mediaTimer = setTimeout(kick, delay * 1000);
@@ -1413,6 +1461,8 @@
   function _mediaStop() {
     clearTimeout(_mediaTimer); _mediaTimer = null;
     _mediaStopped = true;
+    _mediaPendingSeek = null;
+    _mediaClearSeekHook();
     if (_mediaEl) {
       try { _mediaEl.pause(); _mediaEl.currentTime = 0; } catch (e) {}
     }
@@ -1422,6 +1472,8 @@
   function _mediaRelease() {
     clearTimeout(_mediaTimer);
     _mediaStopped = true;
+    _mediaPendingSeek = null;
+    _mediaClearSeekHook();
     if (_mediaEl) {
       try {
         _mediaEl.pause();
@@ -1436,14 +1488,31 @@
   }
 
   function _mediaSeek(delta) {
-    if (!_mediaEl || !_mediaActive()) return;
+    if (!_mediaActive()) return;
+    var nt = 0;
     try {
-      var nt = (_mediaEl.currentTime || 0) + (Number(delta) || 0);
-      if (nt < 0) nt = 0;
-      var mx = _mediaEl.duration;
-      if (isFinite(mx) && mx > 0 && nt > mx) nt = mx;
-      _mediaEl.currentTime = nt;
-    } catch (e) {}
+      if (typeof Sequencer !== 'undefined' && Sequencer.getTime) {
+        nt = Sequencer.getTime();
+      } else if (_mediaEl) {
+        nt = (_mediaEl.currentTime || 0) + (Number(delta) || 0);
+      }
+    } catch (e) {
+      nt = (_mediaEl ? (_mediaEl.currentTime || 0) : 0) + (Number(delta) || 0);
+    }
+    if (!isFinite(nt) || nt < 0) nt = 0;
+    if (_mediaEl && _mediaEl.readyState >= 1) {
+      try {
+        var mx = _mediaEl.duration;
+        if (isFinite(mx) && mx > 0 && nt > mx) nt = mx;
+        _mediaEl.currentTime = nt;
+      } catch (e2) {}
+      if (!_mediaStopped && !_mediaEl.paused) {
+        _mediaPendingSeek = null;
+        _mediaClearSeekHook();
+        return;
+      }
+    }
+    _mediaPendingSeek = nt;
   }
 
   function _mediaSetSpeed(sp) {
@@ -1463,7 +1532,45 @@
   // speed) mirrors the preload-media hooks; alignment with the visual
   // playhead is best-effort (no tempo-map resync).
   var _integEl = null, _integUrl = null, _integStopped = true;
+  var _integPendingSeek = null, _integSeekFn = null;
   var _integFailed = false;
+
+  function _integClearSeekHook() {
+    if (_integEl && _integSeekFn) {
+      try {
+        _integEl.removeEventListener('loadedmetadata', _integSeekFn);
+        _integEl.removeEventListener('canplay', _integSeekFn);
+        _integEl.removeEventListener('playing', _integSeekFn);
+      } catch (e) {}
+    }
+    _integSeekFn = null;
+  }
+
+  function _integApplySeekTarget(el, targetSec) {
+    _integClearSeekHook();
+    if (!el || !isFinite(targetSec) || targetSec < 0) { _integPendingSeek = null; return; }
+    _integPendingSeek = targetSec;
+    function applyNow(ev) {
+      if (_integPendingSeek == null) { _integClearSeekHook(); return; }
+      var t = _integPendingSeek;
+      try {
+        var mx = el.duration;
+        if (isFinite(mx) && mx > 0 && t > mx) t = mx;
+        if (Math.abs((el.currentTime || 0) - t) > 0.25) el.currentTime = t;
+      } catch (e) {}
+      if (ev && ev.type === 'playing') {
+        _integPendingSeek = null;
+        _integClearSeekHook();
+      }
+    }
+    if (el.readyState >= 1) applyNow(null);
+    _integSeekFn = applyNow;
+    try {
+      el.addEventListener('loadedmetadata', applyNow);
+      el.addEventListener('canplay', applyNow);
+      el.addEventListener('playing', applyNow);
+    } catch (e) {}
+  }
   // Dev kill-switch (Developer → Disable warnings in integrated): ON disables
   // the auto-switch and the >1MB check (big decodes allowed again, no forced
   // preload). Keep-alive across switches is unconditional (pause + kept
@@ -1511,6 +1618,8 @@
     try { if (_integHoldTimer) { clearTimeout(_integHoldTimer); _integHoldTimer = null; } } catch (e) {}
     _integReleaseUrl();
     _integStopped = true;
+    _integPendingSeek = null;
+    _integClearSeekHook();
     _integFailed = false;
     if (!blob) return;
     try {
@@ -1529,6 +1638,8 @@
   // Full release (note load, engine switch away, unload).
   function _integRelease() {
     _integStopped = true;
+    _integPendingSeek = null;
+    _integClearSeekHook();
     _integDemoHold = false;
     try { if (_integHoldTimer) { clearTimeout(_integHoldTimer); _integHoldTimer = null; } } catch (e) {}
     if (_integEl) {
@@ -1564,11 +1675,21 @@
     var el = _ensureIntegEl();
     if (!el) return;
     _integApplyMute();
-    // keepPos (engine-switch resync): the caller already positioned the
-    // element — playing must NOT rewind to 0 (that restarted the music).
+    // keepPos (engine-switch resync) or pre-play seek: honor the sought
+    // position instead of rewinding to 0, and defer seek until metadata /
+    // playing if the element hasn't loaded yet (preload='none').
     var fresh = _integStopped && !keepPos;
     _integStopped = false;
-    if (fresh) { try { el.currentTime = 0; } catch (e) {} }
+    var seqPos = 0;
+    try { if (typeof Sequencer !== 'undefined' && Sequencer.getTime) seqPos = Sequencer.getTime() || 0; } catch (eS) {}
+    var targetPos = (_integPendingSeek != null) ? _integPendingSeek : (seqPos > 0.05 ? seqPos : null);
+    if (targetPos != null && targetPos > 0.05) {
+      _integApplySeekTarget(el, targetPos);
+    } else if (fresh) {
+      _integPendingSeek = null;
+      _integClearSeekHook();
+      try { el.currentTime = 0; } catch (e) {}
+    }
     try {
       var p = el.play();
       if (p && p.catch) p.catch(function (er) {
@@ -1584,17 +1705,38 @@
   }
   function _integStop() {
     _integStopped = true;
+    _integPendingSeek = null;
+    _integClearSeekHook();
     _integDemoHold = false;
     try { if (_integHoldTimer) { clearTimeout(_integHoldTimer); _integHoldTimer = null; } } catch (e) {}
     if (_integEl) { try { _integEl.pause(); _integEl.currentTime = 0; } catch (e) {} }
   }
   function _integSeek(delta) {
-    if (!_integEl || !_integActive()) return;
+    if (!_integActive()) return;
+    var nt = 0;
     try {
-      var nt = (_integEl.currentTime || 0) + (Number(delta) || 0);
-      if (nt < 0) nt = 0;
-      _integEl.currentTime = nt;
-    } catch (e) {}
+      if (typeof Sequencer !== 'undefined' && Sequencer.getTime) {
+        nt = Sequencer.getTime();
+      } else if (_integEl) {
+        nt = (_integEl.currentTime || 0) + (Number(delta) || 0);
+      }
+    } catch (e) {
+      nt = (_integEl ? (_integEl.currentTime || 0) : 0) + (Number(delta) || 0);
+    }
+    if (!isFinite(nt) || nt < 0) nt = 0;
+    if (_integEl && _integEl.readyState >= 1) {
+      try {
+        var mx = _integEl.duration;
+        if (isFinite(mx) && mx > 0 && nt > mx) nt = mx;
+        _integEl.currentTime = nt;
+      } catch (e2) {}
+      if (!_integStopped && !_integEl.paused) {
+        _integPendingSeek = null;
+        _integClearSeekHook();
+        return;
+      }
+    }
+    _integPendingSeek = nt;
   }
   function _integSetSpeed(sp) {
     if (!_integEl) return;

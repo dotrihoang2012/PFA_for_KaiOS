@@ -396,13 +396,10 @@ var Keyboard = (function () {
         // still draws exactly ONCE so alpha never accumulates (no darkening).
         var CH = (typeof Notes !== 'undefined' && Notes.channelColor) ? Notes.channelColor : null;
         var SCAN_LIMIT = 1180591620717411303424;
-        // Trail: state.trail is a number 0.1..8.0 (seconds × scale)
+        // Instant key release (0ms) so keys snap off immediately when the
+        // falling note bar finishes passing the keyboard — no sticky lag at
+        // high Note Trail values.
         var trailMs = 0;
-        var tl = state.trail;
-        try { if (typeof window.demoVisualValue === 'function') tl = window.demoVisualValue('trail', tl); } catch (e) {}
-        if (tl != null && isFinite(tl)) {
-          trailMs = tl * 200; // 1.0 → 200ms, 8.0 → 1600ms, 0.1 → 20ms
-        }
         for (var i = 0; i < live.length && i < SCAN_LIMIT; i++) {
           var nn = live[i].note;
           // Only notes inside the visible Keyboard Range light up keys

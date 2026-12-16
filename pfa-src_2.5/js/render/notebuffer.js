@@ -161,7 +161,9 @@ var NoteBuffer = (function () {
 
     var trailSetting = (state.trail != null && isFinite(state.trail)) ? state.trail : 0.7;
     try { if (typeof window.demoVisualValue === 'function') trailSetting = window.demoVisualValue('trail', trailSetting); } catch (e) {}
-    var effectiveLK  = 1.0 / trailSetting;
+    var effTrail = (typeof Notes !== 'undefined' && Notes.effectiveTrail)
+      ? Notes.effectiveTrail(trailSetting) : trailSetting;
+    var effectiveLK  = 2.0 / effTrail;
     var FALL = fbH / effectiveLK;
 
     ensureKeyCache(ck, kw);
@@ -275,7 +277,10 @@ var NoteBuffer = (function () {
         var wBot = ny + nh;
         if (wBot > nbStop && ny < nbStop) nh = nbStop - ny;
       }
-      var y0 = ny, y1 = ny + nh;
+      var y0 = ny < 0 ? 0 : ny;
+      var y1 = ny + nh;
+      if (y1 > fbH) y1 = fbH;
+      if (y1 <= y0) continue;
       var chx = a.channel | 0;
       if (chx < 0 || chx > 15) chx = 0;
       if (pos.black) {
