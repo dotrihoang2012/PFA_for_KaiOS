@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Pemisah"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Panjang jatuh not (0.10–8.00, cth. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Nota Jejak: "
   }
 ]

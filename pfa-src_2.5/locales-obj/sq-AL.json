@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Ndarësi"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Gjatësia e rënies së notave (0.10–8.00, p.sh. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Shënim Gjurmë: "
   }
 ]

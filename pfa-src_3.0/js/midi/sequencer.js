@@ -171,6 +171,51 @@ var Sequencer = (function () {
 
   var _pls = 0;
   var AUDIO_PER_PULSE = 112; // leaves room for voice pool turnover
+  var MAX_ACTIVE_PREFILL = 30000;
+
+  function _computeLK() {
+    var lk = _baseLK;
+    try {
+      var _st = Store.getState();
+      var _tr = _st.trail;
+      if (typeof window.demoVisualValue === 'function') _tr = window.demoVisualValue('trail', _tr);
+      var _effTr = (typeof Notes !== 'undefined' && Notes.effectiveTrail)
+        ? Notes.effectiveTrail(_tr)
+        : ((isFinite(_tr) && _tr > 0) ? _tr : 1.0);
+      if (_st.sheetMusic && isFinite(_st.sheetTrail) && _st.sheetTrail > 0 && _st.sheetTrail < _effTr) {
+        _effTr = _st.sheetTrail;
+      }
+      lk = _baseLK / _effTr;
+    } catch (e) {}
+    if (!isFinite(lk) || lk < 0.25) lk = 0.25;
+    if (lk > 21) lk = 21; // covers down to trail 0.1 (~19.6s) without top cutoff
+    return lk;
+  }
+
+  // Top up active[] to the current lookahead without advancing playback or
+  // firing audio — ensures lowering Trail while paused fills the full screen.
+  function syncLookahead() {
+    if (!notes || !notes.length || _seekPending) return;
+    LK = _computeLK();
+    var nowSec = Tempo.toSec(tick);
+    var hor = nowSec + LK;
+    var esc = 0;
+    while (cursor < notes.length && active.length < MAX_ACTIVE_PREFILL && esc++ < 15000) {
+      if (!streamReady(cursor)) break;
+      var n = nAt(cursor);
+      var ss = Tempo.toSec(n.t);
+      if (ss > hor) break;
+      var etk = n.t + n.d;
+      var esSec = Tempo.toSec(etk);
+      if (esSec < nowSec - 0.05) {
+        passedCount++;
+      } else {
+        active.push({ note: n.n, channel: n.c, tick: n.t, endTick: etk,
+                      startSec: ss, endSec: esSec, velocity: n.v, fired: false });
+      }
+      cursor++;
+    }
+  }
 
   function pulse() {
     if (!playing) return;
@@ -181,18 +226,9 @@ var Sequencer = (function () {
     if (isStr && notes.prefetch) { try { notes.prefetch(cursor); } catch (e) {} }
 
     // Sync LK voi trail & sheetTrail de activeList luon du cho renderer
-    try {
-      var _st = Store.getState();
-      var _tr = _st.trail;
-      if (typeof window.demoVisualValue === 'function') _tr = window.demoVisualValue('trail', _tr);
-      var _effTr = (isFinite(_tr) && _tr > 0) ? _tr : 1.0;
-      if (_st.sheetMusic && isFinite(_st.sheetTrail) && _st.sheetTrail > 0 && _st.sheetTrail < _effTr) {
-        _effTr = _st.sheetTrail;
-      }
-      LK = _baseLK / _effTr;
-      if (LK < 0.25) LK = 0.25;
-      if (LK > 3)    LK = 3; // cap 3s - giam activeList size
-    } catch(e) {}
+    var _st = null;
+    try { _st = Store.getState(); } catch (eS) {}
+    LK = _computeLK();
     var ctxNow  = audioNow();
     var elapsed = (ctxNow - ctxBase) * speed;
     var candTick = Tempo.toTick(Tempo.toSec(tickStart) + elapsed);
@@ -201,12 +237,13 @@ var Sequencer = (function () {
     var lmOn = (typeof LearningMode !== 'undefined' && LearningMode.isEnabled && LearningMode.isEnabled(_st));
     var esc = 0;
     var auCnt = 0;
-    var ESC_MAX = 50000; // enough to fill 6s lookahead for normal MIDI
+    var ESC_MAX = 50000; // enough to fill lookahead for normal MIDI
     while (cursor < notes.length && esc++ < ESC_MAX) {
       if (!streamReady(cursor)) break;   // next window still loading — retry next pulse
       var n = nAt(cursor);
       var ss = Tempo.toSec(n.t);
       if (ss > hor) break;
+      if (active.length >= MAX_ACTIVE_PREFILL && ss > candSec + 1.0) break;
       var etk = n.t + n.d;
       var esSec = Tempo.toSec(etk);
       var delay = (ss - candSec) / speed;
@@ -277,15 +314,13 @@ var Sequencer = (function () {
       }
     }
 
-    // Cleanup: drop notes outside [nowSec-0.05, hor]. In-place compaction
-    // (same array reference — activeList() hands it to the renderer):
-    // the old reverse-splice was O(n²) per pulse with a 3.5k-note window.
+    // Cleanup: drop notes that have already passed (endSec < nowSec - 0.05).
+    // Keep already-drained future notes even if LK shrinks (Trail raised) so
+    // cursor never loses notes that were previously buffered into active[].
     var w = 0;
     for (var i = 0; i < active.length; i++) {
       var a = active[i];
-      // Remove if note ended more than 0.05s ago OR starts after lookahead
       if (a.endSec < nowSec - 0.05) { passedCount++; continue; } // hit the band
-      if (a.startSec > hor) continue;
       active[w++] = a;
     }
     active.length = w;
@@ -325,7 +360,7 @@ var Sequencer = (function () {
 
   return {
     load: load, play: startPlay, pause: stopPlay, stop: fullStop,
-    seek: seekDelta, jumpTick: jumpTo,
+    seek: seekDelta, jumpTick: jumpTo, syncLookahead: syncLookahead,
     getTick: function(){return tick;},
     getTime: function(){return Tempo.toSec(tick);},
     isEnded: isEnded,

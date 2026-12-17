@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Ажраткич"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Нота тушиш узунлиги (0.10–8.00, мас. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Eslatma Trail: "
   }
 ]

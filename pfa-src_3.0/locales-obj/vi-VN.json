@@ -1998,5 +1998,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Thanh phân cách"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Độ dài nốt rơi (0.10–8.00, VD: 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Vệt nốt nhạc: "
   }
 ]

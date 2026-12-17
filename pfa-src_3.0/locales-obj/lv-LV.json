@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Atdalītājs"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Nošu krišanas garums (0.10–8.00, piem. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Piezīmju taka: "
   }
 ]

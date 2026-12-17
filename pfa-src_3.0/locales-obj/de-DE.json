@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Trennlinie"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Notenfall-Länge (0.10–8.00, z. B. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Notenspur: "
   }
 ]

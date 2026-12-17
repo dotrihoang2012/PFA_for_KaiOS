@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Skirtukas"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Natų kritimo ilgis (0.10–8.00, pvz., 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Pastabų takas: "
   }
 ]

@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Adskiller"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Nodefaldslængde (0.10–8.00, f.eks. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Bemærk Trail: "
   }
 ]

@@ -1517,14 +1517,15 @@ if (Settings.isSfDoneOpen && Settings.isSfDoneOpen()) {
     if (next !== s.speed) setVisual('speed', next);
   }
 
-  // Note Trail via Store setState — the render path is polled by the
-  // sequencer/notes every frame, so no extra side-effects needed.
+  // Note Trail via Store setState — preserves 2-decimal precision (?.??)
+  // entered in the General Settings text box while stepping ±0.1 on * / #.
   function stepTrail(delta) {
     var s = Store.getState();
-    var next = Math.round(((typeof s.trail === 'number' ? s.trail : 1.0) + delta) * 10) / 10;
+    var cur = (typeof s.trail === 'number' && isFinite(s.trail)) ? s.trail : 1.0;
+    var next = Math.round((cur + delta) * 100) / 100;
     next = Math.min(8.0, Math.max(0.1, next));
     if (next !== s.trail) setVisual('trail', next);
-    showInfoOsd(L10n.t('opt_trail', 'Trail') + ' ' + next.toFixed(1));
+    showInfoOsd(L10n.t('opt_trail', 'Trail') + ' ' + next.toFixed(2));
   }
 
   // Cycle an enum Store key forwards through `values`, then show an OSD.

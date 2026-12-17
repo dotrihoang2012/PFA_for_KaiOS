@@ -2553,19 +2553,29 @@ var Settings = (function () {
     _sub.ui.boolRows = {};
     _sub.focusIdx = 0;
 
-    // Number sliders — same style as Note Trail in the main group.
+    // Speed slider
     var sliderDefs = {
-      speed:      { min: 0.1, max: 8.0, step: 0.1, fmt: function (v) { return v.toFixed(1) + 'x'; } },
-      trail:      { min: 0.1, max: 8.0, step: 0.1, fmt: function (v) { return v.toFixed(1); } }
+      speed:      { min: 0.1, max: 8.0, step: 0.1, fmt: function (v) { return v.toFixed(1) + 'x'; } }
     };
-    var sliderKeys = ['speed', 'trail'];
+    var sliderKeys = ['speed'];
     for (var si = 0; si < sliderKeys.length; si++) {
       var sk = sliderKeys[si];
       var sd = sliderDefs[sk];
-      var sdLabel = L10n.t(sk === 'speed' ? 'speed' : 'opt_' + sk, (sk === 'speed') ? 'Speed' : 'Note Trail');
+      var sdLabel = L10n.t('speed', 'Speed');
       _sub.ui[sk] = buildSubSliderRow(listEl, sdLabel, sd.min, sd.max, sd.step, _values.visual[sk], sd.fmt);
       _sub.items.push({ type: 'slider', part: sk });
     }
+
+    // Note Trail — numeric text box (0.10..8.00, format ?.?? e.g. 1.23)
+    addGeneralTextRow(listEl, 'trail', 'Note Trail',
+      'Note fall length (0.10–8.00, e.g. 1.23)', 0.1, 8.0, {
+        labelKey: 'note_trail',
+        hintKey: 'trail_hint',
+        decimals: 2,
+        placeholder: '1.00',
+        toastKey: 'toast_note_trail',
+        toastFallback: 'Note Trail: '
+      });
 
     // Start Delay — text box (seconds, 0 = Off)
     addGeneralTextRow(listEl, 'startDelay', 'Start Delay',
@@ -2581,7 +2591,9 @@ var Settings = (function () {
   }
 
   /** One numeric text box row for the General settings page (kai-text-input layout). */
-  function addGeneralTextRow(listEl, key, label, hint, min, max) {
+  function addGeneralTextRow(listEl, key, label, hint, min, max, opts) {
+    opts = opts || {};
+    var decimals = (opts.decimals != null) ? opts.decimals : null;
     var w = document.createElement('div');
     w.className = 'kai-text-input';
     w.setAttribute('tabindex', '-1');
@@ -2590,29 +2602,66 @@ var Settings = (function () {
 
     var lab = document.createElement('label');
     lab.className = 'kai-text-input-label';
-    var l10nKey = key; lab.textContent = L10n.t(l10nKey, label);
+    var l10nKey = opts.labelKey || key; lab.textContent = L10n.t(l10nKey, label);
     w.appendChild(lab);
 
     var input = document.createElement('input');
     input.className = 'kai-text-input-input';
     input.type = 'tel';
+    if (opts.placeholder) input.placeholder = opts.placeholder;
     var curVal = _values.visual[key];
-    var initVal = (curVal != null && !isNaN(Number(curVal))) ? Number(curVal) : 0;
-    input.value = String(initVal);
+    var initVal = (curVal != null && !isNaN(Number(curVal))) ? Number(curVal) : min;
+    if (decimals != null) {
+      var p10 = Math.pow(10, decimals);
+      initVal = Math.max(min, Math.min(max, Math.round(initVal * p10) / p10));
+      input.value = initVal.toFixed(decimals);
+    } else {
+      input.value = String(initVal);
+    }
     w.appendChild(input);
 
     var hintEl = document.createElement('div');
     hintEl.className = 'kai-text-input-hint';
-    var hintKey = key + '_hint'; hintEl.textContent = L10n.t(hintKey, hint);
+    var hintKey = opts.hintKey || (key + '_hint'); hintEl.textContent = L10n.t(hintKey, hint);
     w.appendChild(hintEl);
 
     listEl.appendChild(w);
-    var item = { type: 'gentext', part: key, row: w, input: input, min: min, max: max, lastValidValue: initVal };
+    var item = {
+      type: 'gentext', part: key, row: w, input: input,
+      min: min, max: max, decimals: decimals,
+      toastKey: opts.toastKey || null,
+      toastFallback: opts.toastFallback || null,
+      lastValidValue: initVal
+    };
     _sub.items.push(item);
 
     input.addEventListener('input', function () {
+      var raw = input.value;
+      if (decimals != null) {
+        // Normalize KaiOS tel keypad separators (* / # / ,) to '.' and enforce ?.?? format
+        var s = String(raw).replace(/[,*#]/g, '.').replace(/[^\d.]/g, '');
+        var dot = s.indexOf('.');
+        if (dot !== -1) {
+          var intPart = s.slice(0, dot);
+          var fracPart = s.slice(dot + 1).replace(/\./g, '').slice(0, decimals);
+          s = intPart + '.' + fracPart;
+        }
+        if (s !== raw) {
+          var pos = input.selectionStart;
+          input.value = s;
+          if (pos != null) {
+            var np = Math.min(s.length, pos);
+            try { input.setSelectionRange(np, np); } catch (e) {}
+          }
+        }
+        if (s.length > 0 && s !== '.') {
+          var dn = parseFloat(s);
+          if (isFinite(dn) && dn >= 0) item.lastValidValue = dn;
+        }
+        return;
+      }
       // Track last valid number while typing — decimals with '.' or ','.
-      var numStr = input.value.trim().replace(/,/g, '.').replace(/[^\d.]/g, '');
+      var numStr = raw.trim().replace(/,/g, '.').replace(/[^\d.]/g, '');
       if (numStr.length > 0) {
         var num = parseFloat(numStr);
         if (isFinite(num) && num >= 0) {
@@ -2621,7 +2670,7 @@ var Settings = (function () {
       }
     });
 
-    _sub.ui[key + 'Text'] = { row: w, input: input };
+    _sub.ui[key + 'Text'] = { row: w, input: input, item: item };
     return { row: w, input: input };
   }
 
@@ -2632,26 +2681,41 @@ var Settings = (function () {
       try { item.input.blur(); } catch (e) {}
     }
     var raw = item.input ? item.input.value : '';
-    // Decimals with either '.' or ',' as the separator (e.g. "1.5" / "1,5").
-    var numStr = String(raw).trim().replace(/,/g, '.').replace(/[^\d.]/g, '');
+    // Decimals with '.', ',', '*', or '#' as the separator (e.g. "1.23" / "1,23" / "1*23").
+    var numStr = String(raw).trim().replace(/[,*#]/g, '.').replace(/[^\d.]/g, '');
+    var firstDot = numStr.indexOf('.');
+    if (firstDot !== -1) {
+      numStr = numStr.slice(0, firstDot + 1) + numStr.slice(firstDot + 1).replace(/\./g, '');
+    }
     var n;
-    if (numStr.length === 0) {
-      n = (item.lastValidValue != null) ? item.lastValidValue : (_values.visual[item.part] != null ? _values.visual[item.part] : 0);
+    if (numStr.length === 0 || numStr === '.') {
+      n = (item.lastValidValue != null) ? item.lastValidValue : (_values.visual[item.part] != null ? _values.visual[item.part] : item.min);
     } else {
       n = parseFloat(numStr);
       if (!isFinite(n)) {
-        n = (item.lastValidValue != null) ? item.lastValidValue : 0;
+        n = (item.lastValidValue != null) ? item.lastValidValue : item.min;
       }
+    }
+    if (item.decimals != null) {
+      var p10 = Math.pow(10, item.decimals);
+      n = Math.round(n * p10) / p10;
     }
     n = Math.max(item.min, Math.min(item.max, n));
     item.lastValidValue = n;
-    if (item.input) item.input.value = String(n);
+    if (item.input) {
+      item.input.value = (item.decimals != null) ? n.toFixed(item.decimals) : String(n);
+    }
     _values.visual[item.part] = n;
     Store.setState(_mapToStore('visual', item.part, n));
     save();
     if (typeof window.showToast === 'function') {
-      var display = (n > 0) ? n + ' sec' : 'Off';
-      window.showToast(L10n.t('toast_start_delay', 'Start Delay: ') + display);
+      if (item.toastKey) {
+        var tVal = (item.decimals != null) ? n.toFixed(item.decimals) : String(n);
+        window.showToast(L10n.t(item.toastKey, item.toastFallback || '') + tVal);
+      } else {
+        var display = (n > 0) ? n + ' sec' : 'Off';
+        window.showToast(L10n.t('toast_start_delay', 'Start Delay: ') + display);
+      }
     }
   }
 
@@ -5385,6 +5449,11 @@ var Settings = (function () {
 
     // Side-effects (applyInfoCard, keyboard rebuild, etc.)
     if (group === 'visual') {
+      if (key === 'trail' && _sub && _sub.ui && _sub.ui.trailText && _sub.ui.trailText.input) {
+        var tv = isFinite(Number(next)) ? Number(next) : 1.0;
+        _sub.ui.trailText.input.value = tv.toFixed(2);
+        if (_sub.ui.trailText.item) _sub.ui.trailText.item.lastValidValue = tv;
+      }
       if (key === 'infoCard' || key.indexOf('info') === 0) {
         applyInfoCard();
       } else if (key === 'pianoColorHex') {

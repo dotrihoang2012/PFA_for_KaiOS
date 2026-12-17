@@ -2010,5 +2010,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Tagapaghiwalay"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Haba ng pagbagsak ng nota (0.10–8.00, hal. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Tandaan Trail: "
   }
 ]

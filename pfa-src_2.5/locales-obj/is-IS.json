@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Skilrúm"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Falllengd nótna (0.10–8.00, t.d. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Athugið Trail: "
   }
 ]

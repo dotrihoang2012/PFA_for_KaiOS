@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Ayırıcı"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Not düşmə uzunluğu (0.10–8.00, məs. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Qeyd Trail: "
   }
 ]

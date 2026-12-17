@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Separatore"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Lunghezza caduta note (0.10–8.00, es. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Nota Sentiero: "
   }
 ]

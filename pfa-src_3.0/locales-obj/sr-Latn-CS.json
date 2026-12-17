@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Razdelnik"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Dužina padanja nota (0.10–8.00, npr. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Ноте Траил: "
   }
 ]

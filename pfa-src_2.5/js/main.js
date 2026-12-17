@@ -1793,6 +1793,8 @@
   // ── STORE CHANGE HANDLER ──
 
   var _prevSpeed      = null;
+  var _prevTrail      = null;
+  var _prevSheetTrail = null;
   var _prevWave       = null;
   var _prevAudio      = null;
   var _prevSynthEngine = null;
@@ -1879,6 +1881,16 @@
       // flip center back to PLAY here.
       if (typeof window.updateSoftkeys === 'function') {
         try { window.updateSoftkeys(); } catch (e) {}
+      }
+    }
+
+    // Trail / Sheet Trail change: top up Sequencer lookahead immediately so
+    // lowering Trail while paused fills the entire falling-notes band to top.
+    if (state.trail !== _prevTrail || state.sheetTrail !== _prevSheetTrail) {
+      _prevTrail = state.trail;
+      _prevSheetTrail = state.sheetTrail;
+      if (typeof Sequencer !== 'undefined' && Sequencer.syncLookahead) {
+        try { Sequencer.syncLookahead(); } catch (eLk) {}
       }
     }
 

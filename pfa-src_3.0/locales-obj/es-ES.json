@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Separador"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Longitud de caída de notas (0.10–8.00, ej. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Rastro de notas: "
   }
 ]

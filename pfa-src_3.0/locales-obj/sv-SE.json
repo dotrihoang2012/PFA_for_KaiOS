@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Avgränsare"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Notfallslängd (0.10–8.00, t.ex. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Notera Trail: "
   }
 ]

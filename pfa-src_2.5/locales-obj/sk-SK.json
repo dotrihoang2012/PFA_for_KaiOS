@@ -2006,5 +2006,13 @@
   {
     "$i": "sep_theme_separator",
     "$v": "Oddeľovač"
+  },
+  {
+    "$i": "trail_hint",
+    "$v": "Dĺžka pádu nôt (0.10–8.00, napr. 1.23)"
+  },
+  {
+    "$i": "toast_note_trail",
+    "$v": "Poznámka Trail: "
   }
 ]
